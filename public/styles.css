@@ -212,6 +212,9 @@ section { position: relative; }
 .frame.zoom:hover img { transform: scale(1.05); }
 .frame.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .frame.video .cap { pointer-events: none; }
+/* self-hosted clip: fills its tile like an image, plays silently in view */
+.frame.clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: var(--bg-2); }
+.frame.clip .cap { pointer-events: none; }
 /* fit: show the whole image inside a ratio-matched tile, no crop */
 .frame.fit img { object-fit: contain; }
 /* document frame: show the whole image (boards, CAD, diagrams, sketches, artwork) */

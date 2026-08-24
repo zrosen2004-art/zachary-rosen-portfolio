@@ -69,6 +69,26 @@
   window.addEventListener('resize', requestParallax);
   parallax();
 
+  /* ---------- Self-hosted clips: play only while on screen ----------
+     preload="none" until visible, so the clip costs nothing to visitors who
+     never scroll to it, and never autoplays under prefers-reduced-motion. */
+  var clips = Array.prototype.slice.call(document.querySelectorAll('.frame.clip video'));
+  if (clips.length && 'IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting && !motionOff()) {
+          if (v.preload === 'none') { v.preload = 'auto'; v.load(); }
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    clips.forEach(function (v) { vio.observe(v); });
+  }
+
   /* ---------- Marquee drift ---------- */
   var track = document.getElementById('marquee');
   if (track) {
