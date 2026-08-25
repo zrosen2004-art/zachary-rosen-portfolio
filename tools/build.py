@@ -19,8 +19,8 @@ SITE = 'https://zachary-rosen.vercel.app'
 
 # id -> (slug, nav/tab title, meta description, index thumbnail)
 PROJECTS = [
-    ('p01', 'salt-brick-tool',      'Salt Brick Tool',
-     'A purpose-built salt carving tool: plastilina studies translated into precise digital fabrication.',
+    ('p01', 'foundations-of-form',  'Foundations of Form',
+     'Product Design I in full: measured site observation, a vocabulary of form in plastilina, paper and copper wire, and the purpose-built salt carving tool it all led to.',
      'assets/p06-1.webp'),
     ('p02', 'ladder-climber',       'Ladder Climber',
      'A motor-driven machine engineered to climb a runged ladder, built with a joint-based gripping mechanism.',
@@ -55,15 +55,6 @@ PROJECTS = [
     ('p12', 'long-span-roof',      'Long Span Roof System',
      'A long span roof designed from four built precedents and prototyped as a working scale model with masts, ribs, cables and netting.',
      'assets/roof-final.webp'),
-    ('p13', 'architectural-observation', 'Architectural Observation',
-     'Measuring, drawing and analysing a real site in analog and digital studies: the observation discipline the rest of the course was built on.',
-     'assets/pd-siteplan.webp'),
-    ('p14', 'form-studies',          'Form Studies',
-     'Rectilinear, curvilinear and compound forms, planar construction driven by a verb, and the eleven elemental curves in copper wire.',
-     'assets/pd-droop.webp'),
-    ('p15', 'wright-precedent',     'Wright: A Precedent Study',
-     'Research into Frank Lloyd Wright and the Taliesin Barrel Chair, made before designing a chair of my own.',
-     'assets/p33-2.webp'),
 ]
 
 # ---------------------------------------------------------------- source parts
@@ -193,16 +184,17 @@ def work_index():
       <span class="index__thumb"><img src="/{thumb}" alt="" loading="lazy" decoding="async" style="view-transition-name:proj-{slug}" /></span>
       <span class="t">{title}</span><span class="meta">{course}</span><span class="arrow mono">&rarr;</span>
     </a>''')
-    return '''<section class="wrap" id="work">
+    body = chr(10).join(rows)
+    return f'''<section class="wrap" id="work">
   <div class="section-head reveal">
     <h2>Selected Work</h2>
-    <span class="idx mono">15 Projects &middot; 2022 to 2027</span>
+    <span class="idx mono">{len(PROJECTS)} Projects &middot; 2022 to 2027</span>
   </div>
 
   <div class="index" id="indexList">
-%s
+{body}
   </div>
-</section>''' % '\n'.join(rows)
+</section>'''
 
 COURSE = {}   # filled from the source project markup
 
@@ -226,10 +218,13 @@ def project_nav(i):
 # not invented. Each step should be checkable against the copy beside it.
 PROCESS = {
  'p01': [
+  ('Observe and measure the site', 'Architectural observation and sketching first, then the site plan drawn accurately with every dimension recorded, in analog and digital studies.'),
+  ('Build a vocabulary of form', 'Rectilinear, curvilinear and compound forms in plastilina, orthographic drawing and collage, working out dominant, subdominant and subordinate elements.'),
+  ('Let a verb drive a form', 'Planar construction: \u201cdroop\u201d chosen as the design statement, then driven from concept sketch through 2D and 3D paper models to a final object.'),
+  ('Work lines in space', 'The eleven elemental curves identified and built in copper wire, to examine how an object meets its environment and to read positive against negative space.'),
   ('Study the material', 'Carved studies in curved and rectilinear form, working out what the salt would and would not allow.'),
   ('Build the inspiration board', 'Moodboards collected into a single board that set the direction for the tool.'),
-  ('Model in Rhino', 'Digital 3D exploration of the tools that could do the job.'),
-  ('Shape it in plastilina', 'Hand-formed studies of the tool body, judged in the hand rather than on screen.'),
+  ('Model in Rhino, shape in plastilina', 'Digital exploration of the tools that could do the job, alongside hand-formed studies of the tool body judged in the hand rather than on screen.'),
   ('Translate to digital fabrication', 'The hand-formed studies redrawn as precise models and exploded axonometric views in Rhino and Illustrator.'),
  ],
  'p02': [
@@ -296,26 +291,6 @@ PROCESS = {
   ('First prototype', 'Moved the weight to the back of the wire holding the gear to line up with the planned hop.'),
   ('Second prototype', 'A 3D-printed cylinder added as a spindle for the weight, which cut the time the safety pin took to reach the balloon.'),
   ('Final build and measure', 'Graphite on the gear and catch to cut friction, an interlocking frame that could take the load, then energy calculations against the measured hop.'),
- ],
- 'p15': [
-  ('Early influences', 'Where Wright\u2019s way of designing came from, before the buildings anyone knows.'),
-  ('The principles', 'Organic architecture and integration with nature; functionality and harmony as tests a design has to pass.'),
-  ('The buildings', 'Fallingwater as residential architecture, the Robie House as Prairie School, the Guggenheim as an argument for the spiral.'),
-  ('One object', 'The Taliesin Barrel Chair, and the construction drawings that explain how it is put together.'),
-  ('Carry it forward', 'The study finished; designing a chair of my own started.'),
- ],
- 'p13': [
-  ('Observe the site', 'Architectural observation and sketching, before any design decisions.'),
-  ('Measure and dimension', 'The site plan drawn accurately, every dimension recorded.'),
-  ('Work analog and digital', 'The same site studied both by hand and on screen, each catching what the other missed.'),
-  ('Translate into strategy', 'The analysis turned into approaches that carried into later projects.'),
- ],
- 'p14': [
-  ('Rectilinear forms', 'Dominant, subdominant and subordinate elements worked out on the simplest geometry first.'),
-  ('Curvilinear forms', 'The same hierarchy applied once the geometry stops being straight.'),
-  ('Compound forms', 'Both combined, through plastilina, orthographic drawing and photographic collage.'),
-  ('Planar construction', 'A verb, "droop", chosen as the design statement, then driven from concept sketch through 2D and 3D paper models to a final object.'),
-  ('Lines in space', 'Eleven elemental curves identified and built in copper wire, to examine how an object interacts with its environment and to read positive against negative space.'),
  ],
  'p12': [
   ('Study four precedents', 'The Zarzuela Hippodrome, the Hamburg Historical Museum, the Pavilion of the Future in Seville, and the Munich 1972 Olympic Stadium, each solving a long span differently.'),
@@ -400,6 +375,14 @@ def main():
     io.open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % body)
+
+    # pages retired by a merge or a removal must not stay on disk: Vercel
+    # serves whatever is in public/, so a stale file outlives the project.
+    keep = {slug + '.html' for _, slug, *_ in PROJECTS}
+    for f in os.listdir(os.path.join(OUT, 'work')):
+        if f.endswith('.html') and f not in keep:
+            os.remove(os.path.join(OUT, 'work', f))
+            print('removed stale page: work/' + f)
 
     check_links()
     print('built: index.html, about.html, %d project pages, sitemap.xml' % len(PROJECTS))
