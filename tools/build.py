@@ -43,6 +43,15 @@ PROJECTS = [
     ('p08', 'type-in-motion',       'Type in Motion',
      'A hand-built typeface, op-art compositions and photographic collage. Type, image and movement.',
      'assets/p41-1.webp'),
+    ('p09', 'clawed-hopper',        'The Clawed Hopper',
+     'A hopper that stores elastic potential energy in its legs and releases it through a trigger to launch itself.',
+     'assets/claw-final.webp'),
+    ('p10', 'hopper-mechanism',     'Gear & Pendulum Hopper',
+     'A timed hopping mechanism: a gear and pendulum pops a balloon after an eight second delay. Hopped 11 cm at 23.4 percent efficiency.',
+     'assets/hop-final.webp'),
+    ('p11', 'brasilia-cathedral',   'Cathedral of Brasilia',
+     'A structural study of Oscar Niemeyer\u2019s Metropolitan Cathedral of Brasilia: sixteen concrete ribs, a 60 metre tension ring, and a scaled prototype.',
+     'assets/bras-sketches.webp'),
 ]
 
 # ---------------------------------------------------------------- source parts
@@ -175,7 +184,7 @@ def work_index():
     return '''<section class="wrap" id="work">
   <div class="section-head reveal">
     <h2>Selected Work</h2>
-    <span class="idx mono">08 Projects &middot; 2022 to 2027</span>
+    <span class="idx mono">11 Projects &middot; 2022 to 2027</span>
   </div>
 
   <div class="index" id="indexList">
@@ -259,6 +268,30 @@ PROCESS = {
   ('Op-art compositions', 'Stark black and white studies in optical movement.'),
   ('Photographic collage', 'Found imagery cut and recomposed into a grid.'),
   ('Colour and cut-out studies', 'Figures in motion set against patterned and wave-formed fields.'),
+ ],
+ 'p09': [
+  ('Set the objective', 'A hopper that gets its height from elastic energy stored in the legs rather than from added mass.'),
+  ('Sketch the timer', 'Two directions: an inverse clock-like escapement, and wheel stoppers adding friction to the unwinding motion.'),
+  ('Sketch the hopper', 'The frame and launching platform worked out on paper.'),
+  ('Prototype in Rhino', 'Digital models used to push the design toward lighter, more aerodynamic, more elastic.'),
+  ('Cut and build', 'The frame laser cut and assembled into the finished clawed hopper.'),
+ ],
+ 'p10': [
+  ('Read the constraints', 'Hop after a delay of at least eight seconds, using only a supplied kit plus adhesives, a rocket ignitor, 3D printing and laser-cut fiberboard.'),
+  ('Set a personal goal', 'Use a balloon as part of the hopping mechanism.'),
+  ('Sketch timer and hop', 'A gear and pendulum for the delay, with a safety pin that pops the balloon to trigger the hop.'),
+  ('Build the gear and pendulum', 'The catch did not turn the gear on its own as expected, so the mechanism was reshaped until it did.'),
+  ('First prototype', 'Moved the weight to the back of the wire holding the gear to line up with the planned hop.'),
+  ('Second prototype', 'A 3D-printed cylinder added as a spindle for the weight, which cut the time the safety pin took to reach the balloon.'),
+  ('Final build and measure', 'Graphite on the gear and catch to cut friction, an interlocking frame that could take the load, then energy calculations against the measured hop.'),
+ ],
+ 'p11': [
+  ('Study the architect', 'Oscar Niemeyer, and the language running through the rest of his portfolio.'),
+  ('Trace the construction', 'Ground broken 12 September 1958: sixteen reinforced-concrete ribs, stained glass by Marianne Peretti between them.'),
+  ('Analyse the structure', 'A 60 metre tension ring at the base and a compression ring at the crown holding a hyperboloid of revolution.'),
+  ('Draw it out', 'Annotated sketches setting height, diameter and capacity against the load paths.'),
+  ('Account for the environment', 'Tropical sun and heavy rain driving weathering and waterproofing, plus wind and seismic loads.'),
+  ('Build a scaled prototype', 'Sixteen columns tied by two rings, glazed between, to show the rings working against the columns.'),
  ],
 }
 

@@ -11,10 +11,11 @@
   var LEGACY = {
     p01: 'salt-brick-tool', p02: 'ladder-climber', p03: 'observational-drawing',
     p04: 'empire-shade', p05: 'lithophane-lamp', p06: 'led-stadium',
-    p07: 'modular-seating', p08: 'type-in-motion'
+    p07: 'modular-seating', p08: 'type-in-motion', p09: 'clawed-hopper',
+    p10: 'hopper-mechanism', p11: 'brasilia-cathedral'
   };
   if (/^\/(index\.html)?$/.test(location.pathname)) {
-    var legacyMatch = location.hash.match(/^#(p0[1-8])$/);
+    var legacyMatch = location.hash.match(/^#(p(?:0[1-9]|1[01]))$/);
     if (legacyMatch && LEGACY[legacyMatch[1]]) {
       location.replace('/work/' + LEGACY[legacyMatch[1]]);
       return;
