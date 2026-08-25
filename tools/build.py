@@ -52,6 +52,9 @@ PROJECTS = [
     ('p11', 'brasilia-cathedral',   'Cathedral of Brasilia',
      'A structural study of Oscar Niemeyer\u2019s Metropolitan Cathedral of Brasilia: sixteen concrete ribs, a 60 metre tension ring, and a scaled prototype.',
      'assets/bras-sketches.webp'),
+    ('p12', 'long-span-roof',      'Long Span Roof System',
+     'A long span roof designed from four built precedents and prototyped as a working scale model with masts, ribs, cables and netting.',
+     'assets/roof-final.webp'),
 ]
 
 # ---------------------------------------------------------------- source parts
@@ -184,7 +187,7 @@ def work_index():
     return '''<section class="wrap" id="work">
   <div class="section-head reveal">
     <h2>Selected Work</h2>
-    <span class="idx mono">11 Projects &middot; 2022 to 2027</span>
+    <span class="idx mono">12 Projects &middot; 2022 to 2027</span>
   </div>
 
   <div class="index" id="indexList">
@@ -284,6 +287,13 @@ PROCESS = {
   ('First prototype', 'Moved the weight to the back of the wire holding the gear to line up with the planned hop.'),
   ('Second prototype', 'A 3D-printed cylinder added as a spindle for the weight, which cut the time the safety pin took to reach the balloon.'),
   ('Final build and measure', 'Graphite on the gear and catch to cut friction, an interlocking frame that could take the load, then energy calculations against the measured hop.'),
+ ],
+ 'p12': [
+  ('Study four precedents', 'The Zarzuela Hippodrome, the Hamburg Historical Museum, the Pavilion of the Future in Seville, and the Munich 1972 Olympic Stadium, each solving a long span differently.'),
+  ('Sketch and analyse', 'Initial designs drawn out with the structural analysis alongside, pulling from all four precedents.'),
+  ('Render and model', 'Renderings and 3D models to see what the design would look like and what could actually be assembled.'),
+  ('Prototype', 'Fabrication and assembly, with trial and error deciding the number of ribbed roofs, the connectors, and whether cables and netting earned their place.'),
+  ('Revise and finalise', 'The final assembly: two masts, spectator seating, five ribbed roofs, a ground plane, roof connectors and netting.'),
  ],
  'p11': [
   ('Study the architect', 'Oscar Niemeyer, and the language running through the rest of his portfolio.'),
