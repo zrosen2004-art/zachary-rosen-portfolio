@@ -345,16 +345,13 @@ section { position: relative; }
 .contact { padding-block: clamp(80px,16vh,220px) 0; border-top: 1px solid var(--line); }
 .contact__big { font-family: var(--font-display); font-weight: 700; font-size: clamp(46px, 12vw, 220px); line-height: 0.86; letter-spacing: -0.04em; text-transform: uppercase; }
 .contact__big .stroke { -webkit-text-fill-color: var(--bg); -webkit-text-stroke: 3px var(--text); paint-order: stroke fill; }
-.contact__row { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: end; margin-top: clamp(30px,6vh,70px); padding-bottom: 40px; }
+.contact__row { display: grid; grid-template-columns: 1fr; gap: 30px; align-items: end; margin-top: clamp(30px,6vh,70px); padding-bottom: 40px; }
 .contact__links { display: flex; flex-direction: column; gap: 4px; }
 .contact__links a { font-family: var(--font-display); font-weight: 500; font-size: clamp(20px,2.4vw,32px); letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 12px; width: fit-content; transition: color 0.3s var(--ease), gap 0.3s var(--ease); }
 .contact__links a:hover { color: var(--accent); gap: 20px; }
 .contact__links a .ar { font-family: var(--font-mono); font-size: 0.8rem; }
-.contact__social { display: flex; flex-direction: column; gap: 10px; text-align: right; }
-.contact__social a { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); transition: color 0.3s; }
-.contact__social a:hover { color: var(--text); }
 .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 26px 0; border-top: 1px solid var(--line); color: var(--text-3); }
-@media (max-width: 620px){ .contact__row { grid-template-columns: 1fr; } .contact__social { text-align: left; } }
+@media (max-width: 620px){ .contact__row { grid-template-columns: 1fr; } }
 
 /* =====================  PROGRESS + FALLBACKS  ===================== */
 .scrollbar { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); width: 0; z-index: 200; }
