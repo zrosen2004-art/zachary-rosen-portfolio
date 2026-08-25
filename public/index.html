@@ -21,11 +21,28 @@
 <meta name="twitter:description" content="Product design, mechanical engineering, digital fabrication, drawing, and graphic design. Wesleyan University, Class of 2027." />
 <meta name="twitter:image" content="https://zachary-rosen.vercel.app/assets/p30-1.jpg" />
 
+<link rel="canonical" href="https://zachary-rosen.vercel.app/" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" />
+<link rel="preload" href="fonts/archivo-2d6953d7.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="fonts.css" />
 <link rel="stylesheet" href="styles.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Zachary Rosen",
+  "url": "https://zachary-rosen.vercel.app/",
+  "jobTitle": "Designer, Maker & Engineer",
+  "email": "mailto:zrosen2004@gmail.com",
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Wesleyan University" },
+  "knowsAbout": ["Product Design", "Mechanical Design", "Digital Fabrication", "Graphic Design", "Marketing"],
+  "sameAs": [
+    "https://www.linkedin.com/in/zachary-rosen-90513b1a6",
+    "https://instagram.com/z.rosen"
+  ]
+}
+</script>
 
 <noscript><style>
   .reveal { opacity: 1 !important; transform: none !important; }
@@ -40,61 +57,48 @@
 <nav class="nav" id="nav">
   <div class="nav__links">
     <a href="#work" class="hide-sm">Work</a>
-    <a href="#about" class="hide-sm">About</a>
+    <a href="#about-intro" class="hide-sm">About</a>
     <a href="#contact" class="nav__cta">Get in touch →</a>
   </div>
 </nav>
 
-<!-- ===== HERO (immersive 3D dusk city) ===== -->
+<!-- ===== HERO ===== -->
 <header class="hero wrap" id="top">
   <div class="hero__scene" aria-hidden="true">
     <canvas id="heroCanvas"></canvas>
     <div class="hero__fade"></div>
   </div>
 
-  <div class="hero__hud mono" aria-hidden="true">
-    <span class="rec" id="heroHudRec">Drone cam · live</span>
-    <span class="hide-sm" id="heroHudA">ALT <b id="heroAlt">148M</b></span>
-    <span class="hide-sm" id="heroHudB">41°33′N · 72°39′W</span>
-    <span id="heroHudMode">DUSK · GOLDEN HOUR</span>
-  </div>
-
-  <div class="hero__meta mono">
-    <span>Design &amp; Engineering Studies · Art Studio</span>
-    <span>Wesleyan University, Class of 2027</span>
-    <span>Portfolio ’27</span>
-  </div>
+  <p class="hero__meta mono">Wesleyan University &middot; Design &amp; Engineering Studies + Art Studio &middot; Class of 2027</p>
 
   <h1 class="hero__title" aria-label="Zachary Rosen">
     <span class="line"><span>Zachary</span></span>
     <span class="line"><span class="stroke">Rosen</span></span>
   </h1>
 
-  <div class="hero__gallery" role="group" aria-label="Hero scene gallery">
-    <button type="button" class="on" data-scene="0" aria-pressed="true"><span class="gn">01</span> Architecture &amp; City</button>
-    <button type="button" data-scene="1" aria-pressed="false"><span class="gn">02</span> Product Design</button>
-    <button type="button" data-scene="2" aria-pressed="false"><span class="gn">03</span> Graphic Design</button>
+  <p class="hero__lede">Designer, engineer and aspiring marketer building products, brands &amp; stories behind them.</p>
+
+  <div class="hero__cta">
+    <a href="#work" class="btn btn--primary">See the work</a>
+    <a href="#contact" class="btn">Get in touch</a>
   </div>
 
-  <div class="hero__bottom">
-    <p class="hero__lede">Designer, engineer and aspiring marketer building products, brands &amp; stories behind them.</p>
-    <a href="#work" class="hero__scroll mono">Selected work <span class="arrow">↓</span></a>
+  <div class="hero__foot">
+    <div class="hero__scenes" role="group" aria-label="Background scene">
+      <span class="hero__scenes-label mono">Live scene</span>
+      <button type="button" class="on" data-scene="0" aria-pressed="true">Architecture</button>
+      <button type="button" data-scene="1" aria-pressed="false">Fabrication</button>
+      <button type="button" data-scene="2" aria-pressed="false">Graphic</button>
+    </div>
+    <span class="hero__credit mono">Hand-coded WebGL &middot; three.js</span>
   </div>
 </header>
-
-<!-- ===== MARQUEE ===== -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__track" id="marquee">
-    <span>Product Design</span><span class="dot">●</span><span>Mechanical Engineering</span><span class="dot">●</span><span>Digital Fabrication</span><span class="dot">●</span><span>Graphic Design</span><span class="dot">●</span><span>AI &amp; Design</span><span class="dot">●</span><span>Marketing</span><span class="dot">●</span>
-    <span>Product Design</span><span class="dot">●</span><span>Mechanical Engineering</span><span class="dot">●</span><span>Digital Fabrication</span><span class="dot">●</span><span>Graphic Design</span><span class="dot">●</span><span>AI &amp; Design</span><span class="dot">●</span><span>Marketing</span><span class="dot">●</span>
-  </div>
-</div>
 
 <!-- ===== INTRO ===== -->
 <section class="intro wrap" id="about-intro">
   <div class="intro__grid reveal">
     <div class="intro__photo">
-      <img src="assets/portrait.jpg" alt="Portrait of Zachary Rosen" width="1254" height="1254" loading="lazy" decoding="async" />
+      <img src="assets/portrait.webp" alt="Portrait of Zachary Rosen" width="1254" height="1254" loading="lazy" decoding="async" />
       <span class="tag mono">Zachary Rosen</span>
     </div>
     <div class="intro__text">
@@ -163,18 +167,18 @@
   </div>
 
   <div class="feature reveal zoom" data-parallax>
-    <img class="pimg" src="assets/p06-1.jpg" alt="Plastilina form studies for the carving tool" loading="lazy" decoding="async" />
+    <img class="pimg" src="assets/p06-1.webp" alt="Plastilina form studies for the carving tool" loading="lazy" decoding="async" />
     <span class="cap">Plastilina form studies → digital fabrication</span>
   </div>
 
   <div class="gal three reveal">
-    <div class="frame zoom"><img src="assets/p07-1.jpg" alt="Abstract carved form studies" loading="lazy" decoding="async" /><span class="cap">Studies in material intentionality, curved &amp; rectilinear forms</span></div>
-    <div class="frame zoom"><img src="assets/p05-3.jpg" alt="Digital 3D form exploration in Rhino" loading="lazy" decoding="async" /><span class="cap">Rhino 3D models to ideate potential tools</span></div>
-    <div class="frame doc"><img src="assets/p06-2.jpg" alt="Inspiration board for the carving tool" loading="lazy" decoding="async" /><span class="cap">Moodboards into an inspiration board for the tool</span></div>
+    <div class="frame zoom"><img src="assets/p07-1.webp" alt="Abstract carved form studies" loading="lazy" decoding="async" /><span class="cap">Studies in material intentionality, curved &amp; rectilinear forms</span></div>
+    <div class="frame zoom"><img src="assets/p05-3.webp" alt="Digital 3D form exploration in Rhino" loading="lazy" decoding="async" /><span class="cap">Rhino 3D models to ideate potential tools</span></div>
+    <div class="frame doc"><img src="assets/p06-2.webp" alt="Inspiration board for the carving tool" loading="lazy" decoding="async" /><span class="cap">Moodboards into an inspiration board for the tool</span></div>
   </div>
   <div class="gal r-l reveal">
-    <div class="frame zoom"><img src="assets/p05-4.jpg" alt="Tool concept renders" loading="lazy" decoding="async" /><span class="cap">Plastilina models translated into digital fabrications</span></div>
-    <div class="frame doc"><img src="assets/p08-1.jpg" alt="Exploded axonometric line drawing" loading="lazy" decoding="async" /><span class="cap">Exploded axonometric views in Rhino 3D &amp; Illustrator</span></div>
+    <div class="frame zoom"><img src="assets/p05-4.webp" alt="Tool concept renders" loading="lazy" decoding="async" /><span class="cap">Plastilina models translated into digital fabrications</span></div>
+    <div class="frame doc"><img src="assets/p08-1.webp" alt="Exploded axonometric line drawing" loading="lazy" decoding="async" /><span class="cap">Exploded axonometric views in Rhino 3D &amp; Illustrator</span></div>
   </div>
 </section>
 
@@ -194,20 +198,20 @@
 
   <div class="gal two reveal">
     <div class="frame clip tall">
-      <video poster="assets/ladder-climb-poster.jpg" muted loop playsinline preload="none"
+      <video poster="assets/ladder-climb-poster.webp" muted loop playsinline preload="none"
              aria-label="The ladder climber gripping and pulling itself up the rungs">
         <source src="assets/ladder-climb.mp4" type="video/mp4" />
         <source src="assets/ladder-climb.webm" type="video/webm" />
       </video>
       <span class="cap">Motor driven, gripping and pulling up the rungs</span>
     </div>
-    <div class="frame zoom tall"><img src="assets/p11-1.jpg" alt="The climbing robot scaling a runged ladder" loading="lazy" decoding="async" /><span class="cap">A robot designed to climb a runged ladder</span></div>
+    <div class="frame zoom tall"><img src="assets/p11-1.webp" alt="The climbing robot scaling a runged ladder" loading="lazy" decoding="async" /><span class="cap">A robot designed to climb a runged ladder</span></div>
   </div>
 
   <div class="gal three reveal">
-    <div class="frame zoom"><img src="assets/p10-1.jpg" alt="Wooden joint mechanism prototype in hand" loading="lazy" decoding="async" /><span class="cap">From simple prototyping to a joint-based build</span></div>
-    <div class="frame doc"><img src="assets/p10-2.jpg" alt="Engineering sketches on a whiteboard" loading="lazy" decoding="async" /><span class="cap">Engineering sketches and design iterations</span></div>
-    <div class="frame zoom"><img src="assets/p12-1.jpg" alt="Laser-cut assembled machine" loading="lazy" decoding="async" /><span class="cap">Prototype assembly that successfully climbs the rungs</span></div>
+    <div class="frame zoom"><img src="assets/p10-1.webp" alt="Wooden joint mechanism prototype in hand" loading="lazy" decoding="async" /><span class="cap">From simple prototyping to a joint-based build</span></div>
+    <div class="frame doc"><img src="assets/p10-2.webp" alt="Engineering sketches on a whiteboard" loading="lazy" decoding="async" /><span class="cap">Engineering sketches and design iterations</span></div>
+    <div class="frame zoom"><img src="assets/p12-1.webp" alt="Laser-cut assembled machine" loading="lazy" decoding="async" /><span class="cap">Prototype assembly that successfully climbs the rungs</span></div>
   </div>
 </section>
 
@@ -228,27 +232,27 @@
   <div class="reveal">
     <p class="mono subhead">Soft pastel · live figure &amp; abstraction</p>
     <div class="gal three">
-      <div class="frame zoom tall"><img src="assets/draw-1.jpg" alt="Soft pastel figure study in coral, pink and green" loading="lazy" decoding="async" /><span class="cap">Figure in coral &amp; green</span></div>
-      <div class="frame zoom tall fit"><img src="assets/draw-2.jpg" alt="Abstract soft pastel study in red and green on kraft paper" loading="lazy" decoding="async" /><span class="cap">Abstracted form study</span></div>
-      <div class="frame zoom tall"><img src="assets/draw-3.jpg" alt="Soft pastel figure in greens on black paper" loading="lazy" decoding="async" /><span class="cap">Seated figure, greens on black</span></div>
+      <div class="frame zoom tall"><img src="assets/draw-1.webp" alt="Soft pastel figure study in coral, pink and green" loading="lazy" decoding="async" /><span class="cap">Figure in coral &amp; green</span></div>
+      <div class="frame zoom tall fit"><img src="assets/draw-2.webp" alt="Abstract soft pastel study in red and green on kraft paper" loading="lazy" decoding="async" /><span class="cap">Abstracted form study</span></div>
+      <div class="frame zoom tall"><img src="assets/draw-3.webp" alt="Soft pastel figure in greens on black paper" loading="lazy" decoding="async" /><span class="cap">Seated figure, greens on black</span></div>
     </div>
   </div>
   <div class="gal three reveal">
-    <div class="frame zoom tall"><img src="assets/draw-4.jpg" alt="Soft pastel seated figure in orange and blue on kraft paper" loading="lazy" decoding="async" /><span class="cap">Seated figure, orange &amp; blue</span></div>
-    <div class="frame zoom tall"><img src="assets/draw-5.jpg" alt="Soft pastel figure with raised arms in blue and white" loading="lazy" decoding="async" /><span class="cap">Figure with raised arms</span></div>
-    <div class="frame zoom tall"><img src="assets/draw-6.jpg" alt="Soft pastel reclining figure in grey, red and green on dark paper" loading="lazy" decoding="async" /><span class="cap">Reclining figure on dark ground</span></div>
+    <div class="frame zoom tall"><img src="assets/draw-4.webp" alt="Soft pastel seated figure in orange and blue on kraft paper" loading="lazy" decoding="async" /><span class="cap">Seated figure, orange &amp; blue</span></div>
+    <div class="frame zoom tall"><img src="assets/draw-5.webp" alt="Soft pastel figure with raised arms in blue and white" loading="lazy" decoding="async" /><span class="cap">Figure with raised arms</span></div>
+    <div class="frame zoom tall"><img src="assets/draw-6.webp" alt="Soft pastel reclining figure in grey, red and green on dark paper" loading="lazy" decoding="async" /><span class="cap">Reclining figure on dark ground</span></div>
   </div>
 
   <div class="reveal block-gap">
     <p class="mono subhead">Charcoal · tonal observation</p>
     <div class="gal r-l align-start">
-      <div class="frame zoom tall"><img src="assets/draw-7.jpg" alt="Charcoal portrait of a woman with strong directional light" loading="lazy" decoding="async" /><span class="cap">Portrait study in charcoal</span></div>
+      <div class="frame zoom tall"><img src="assets/draw-7.webp" alt="Charcoal portrait of a woman with strong directional light" loading="lazy" decoding="async" /><span class="cap">Portrait study in charcoal</span></div>
       <div class="frame zoom"><img src="assets/draw-8.jpg" alt="Charcoal still life of three pears" loading="lazy" decoding="async" /><span class="cap">Pears, a study in light &amp; mass</span></div>
     </div>
   </div>
 
   <div class="showcase reveal block-gap">
-    <div class="frame zoom portrait-tall"><img src="assets/draw-9.jpg" alt="Full-length painted self-portrait of the artist seated in blue, against Matisse-style foliage and a patterned tile floor" loading="lazy" decoding="async" /><span class="cap">Self-portrait inspired by Pablo Picasso and Henri Matisse</span></div>
+    <div class="frame zoom portrait-tall"><img src="assets/draw-9.webp" alt="Full-length painted self-portrait of the artist seated in blue, against Matisse-style foliage and a patterned tile floor" loading="lazy" decoding="async" /><span class="cap">Self-portrait inspired by Pablo Picasso and Henri Matisse</span></div>
     <div class="showcase__txt">
       <span class="kicker">Self-portrait</span>
       <p class="lead">A full-length self-portrait inspired by Pablo Picasso and Henri Matisse.</p>
@@ -272,7 +276,7 @@
   </div>
 
   <div class="showcase reveal">
-    <div class="frame zoom"><img src="assets/p22-1.jpg" alt="The Empire Shade illuminated, revealing its Art Deco folded form" loading="lazy" decoding="async" /><span class="cap">Final illumination, fully assembled</span></div>
+    <div class="frame zoom"><img src="assets/p22-1.webp" alt="The Empire Shade illuminated, revealing its Art Deco folded form" loading="lazy" decoding="async" /><span class="cap">Final illumination, fully assembled</span></div>
     <div class="showcase__txt">
       <span class="kicker">Final piece</span>
       <p class="lead">The shade blocks the direct glare, guides concentrated light downward, and releases it freely upward.</p>
@@ -281,20 +285,20 @@
   </div>
 
   <div class="gal three reveal">
-    <div class="frame doc"><img src="assets/p18-1.jpg" alt="Folding template developed in Illustrator" loading="lazy" decoding="async" /><span class="cap">Unifying the design in Adobe Illustrator</span></div>
-    <div class="frame zoom"><img src="assets/p19-1.jpg" alt="Cutting and scoring the shade" loading="lazy" decoding="async" /><span class="cap">A simpler, more cohesive take on the previous design</span></div>
-    <div class="frame zoom"><img src="assets/p20-1.jpg" alt="Bending the folds to give the form depth" loading="lazy" decoding="async" /><span class="cap">Bending the folds to realize the form’s depth and character</span></div>
+    <div class="frame doc"><img src="assets/p18-1.webp" alt="Folding template developed in Illustrator" loading="lazy" decoding="async" /><span class="cap">Unifying the design in Adobe Illustrator</span></div>
+    <div class="frame zoom"><img src="assets/p19-1.webp" alt="Cutting and scoring the shade" loading="lazy" decoding="async" /><span class="cap">A simpler, more cohesive take on the previous design</span></div>
+    <div class="frame zoom"><img src="assets/p20-1.webp" alt="Bending the folds to give the form depth" loading="lazy" decoding="async" /><span class="cap">Bending the folds to realize the form’s depth and character</span></div>
   </div>
   <div class="gal l-r reveal">
-    <div class="frame zoom"><img src="assets/p21-1.jpg" alt="Assembling and mounting the shade for testing" loading="lazy" decoding="async" /><span class="cap">Mounting the shade to test the shade-and-bulb interaction</span></div>
-    <div class="frame zoom"><img src="assets/p22-2.jpg" alt="Empire Shade mounted on board for light testing" loading="lazy" decoding="async" /><span class="cap">Testing light diffusion against the design intent</span></div>
+    <div class="frame zoom"><img src="assets/p21-1.webp" alt="Assembling and mounting the shade for testing" loading="lazy" decoding="async" /><span class="cap">Mounting the shade to test the shade-and-bulb interaction</span></div>
+    <div class="frame zoom"><img src="assets/p22-2.webp" alt="Empire Shade mounted on board for light testing" loading="lazy" decoding="async" /><span class="cap">Testing light diffusion against the design intent</span></div>
   </div>
 
   <div class="reveal block-gap">
     <p class="project__desc lead-in"><span class="mono accent">Research lead-in&nbsp;/&nbsp;</span>The shade grew out of a team teardown of a 20th-century lamp, dissecting the assembly to understand how a shade limits a bulb’s brightness and diffuses it into a gentle, intentional light source.</p>
     <div class="gal two">
-      <div class="frame zoom"><img src="assets/p15-1.jpg" alt="Dissection of a vintage lamp shade" loading="lazy" decoding="async" /><span class="cap">Dissecting and analyzing the components of a 20th-century shade</span></div>
-      <div class="frame doc"><img src="assets/p16-1.jpg" alt="Component sketches of the dissected lamp" loading="lazy" decoding="async" /><span class="cap">Sketching each piece to map where and why it was assembled</span></div>
+      <div class="frame zoom"><img src="assets/p15-1.webp" alt="Dissection of a vintage lamp shade" loading="lazy" decoding="async" /><span class="cap">Dissecting and analyzing the components of a 20th-century shade</span></div>
+      <div class="frame doc"><img src="assets/p16-1.webp" alt="Component sketches of the dissected lamp" loading="lazy" decoding="async" /><span class="cap">Sketching each piece to map where and why it was assembled</span></div>
     </div>
   </div>
 </section>
@@ -314,14 +318,14 @@
   </div>
 
   <div class="feature reveal" data-parallax>
-    <img class="pimg" src="assets/p27-1.jpg" alt="The lithophane lamp illuminated, its embedded imagery emerging" loading="lazy" decoding="async" />
+    <img class="pimg" src="assets/p27-1.webp" alt="The lithophane lamp illuminated, its embedded imagery emerging" loading="lazy" decoding="async" />
     <span class="cap">Final illumination: the embedded imagery revealed by the light</span>
   </div>
 
   <div class="gal three reveal align-start">
-    <div class="frame doc tall"><img src="assets/p23-1.jpg" alt="SolidWorks model of the shade and circuit traces" loading="lazy" decoding="async" /><span class="cap">SolidWorks: a trophy-like shade and circuit-board traces</span></div>
-    <div class="frame zoom"><img src="assets/p24-1.jpg" alt="CNC-routed circuit base with installed electronics" loading="lazy" decoding="async" /><span class="cap">CNC-routed pocket and traces; soldered wiring, LEDs, dimmer</span></div>
-    <div class="frame zoom"><img src="assets/p25-1.jpg" alt="3D-printed translucent lithophane shade" loading="lazy" decoding="async" /><span class="cap">Shade sent to the 3D printer to fabricate</span></div>
+    <div class="frame doc tall"><img src="assets/p23-1.webp" alt="SolidWorks model of the shade and circuit traces" loading="lazy" decoding="async" /><span class="cap">SolidWorks: a trophy-like shade and circuit-board traces</span></div>
+    <div class="frame zoom"><img src="assets/p24-1.webp" alt="CNC-routed circuit base with installed electronics" loading="lazy" decoding="async" /><span class="cap">CNC-routed pocket and traces; soldered wiring, LEDs, dimmer</span></div>
+    <div class="frame zoom"><img src="assets/p25-1.webp" alt="3D-printed translucent lithophane shade" loading="lazy" decoding="async" /><span class="cap">Shade sent to the 3D printer to fabricate</span></div>
   </div>
 </section>
 
@@ -345,9 +349,9 @@
   </div>
 
   <div class="gal three reveal">
-    <div class="frame zoom"><img src="assets/p28-1.jpg" alt="Red 3D-printed stadium structure" loading="lazy" decoding="async" /><span class="cap">3D-printed stadium structure</span></div>
-    <div class="frame doc"><img src="assets/p29-2.jpg" alt="Design sketch for the LED stadium" loading="lazy" decoding="async" /><span class="cap">Design sketch for the ring</span></div>
-    <div class="frame zoom"><img src="assets/p29-1.jpg" alt="Assembled LED ring with wiring" loading="lazy" decoding="async" /><span class="cap">Addressable LEDs wired and programmed</span></div>
+    <div class="frame zoom"><img src="assets/p28-1.webp" alt="Red 3D-printed stadium structure" loading="lazy" decoding="async" /><span class="cap">3D-printed stadium structure</span></div>
+    <div class="frame doc"><img src="assets/p29-2.webp" alt="Design sketch for the LED stadium" loading="lazy" decoding="async" /><span class="cap">Design sketch for the ring</span></div>
+    <div class="frame zoom"><img src="assets/p29-1.webp" alt="Assembled LED ring with wiring" loading="lazy" decoding="async" /><span class="cap">Addressable LEDs wired and programmed</span></div>
   </div>
 </section>
 
@@ -366,20 +370,20 @@
   </div>
 
   <div class="gal two reveal">
-    <div class="frame doc wide"><img src="assets/p32-1.jpg" alt="Case studies board" loading="lazy" decoding="async" /><span class="cap">Case studies</span></div>
-    <div class="frame doc wide"><img src="assets/p32-2.jpg" alt="Material board" loading="lazy" decoding="async" /><span class="cap">Material board</span></div>
-    <div class="frame doc wide"><img src="assets/p32-3.jpg" alt="Inspiration board" loading="lazy" decoding="async" /><span class="cap">Inspiration</span></div>
-    <div class="frame doc wide"><img src="assets/p32-4.jpg" alt="User profile board" loading="lazy" decoding="async" /><span class="cap">User profile</span></div>
+    <div class="frame doc wide"><img src="assets/p32-1.webp" alt="Case studies board" loading="lazy" decoding="async" /><span class="cap">Case studies</span></div>
+    <div class="frame doc wide"><img src="assets/p32-2.webp" alt="Material board" loading="lazy" decoding="async" /><span class="cap">Material board</span></div>
+    <div class="frame doc wide"><img src="assets/p32-3.webp" alt="Inspiration board" loading="lazy" decoding="async" /><span class="cap">Inspiration</span></div>
+    <div class="frame doc wide"><img src="assets/p32-4.webp" alt="User profile board" loading="lazy" decoding="async" /><span class="cap">User profile</span></div>
   </div>
 
   <div class="feature reveal zoom" data-parallax>
-    <img class="pimg" src="assets/p36-1.jpg" alt="Testing the modular seating prototype in use" loading="lazy" decoding="async" />
+    <img class="pimg" src="assets/p36-1.webp" alt="Testing the modular seating prototype in use" loading="lazy" decoding="async" />
     <span class="cap">Modular &amp; flexible: the prototype in use</span>
   </div>
 
   <div class="gal three reveal">
-    <div class="frame zoom"><img src="assets/p33-2.jpg" alt="Folded cardboard seating prototype" loading="lazy" decoding="async" /><span class="cap">Folded prototype</span></div>
-    <div class="frame zoom"><img src="assets/p34-1.jpg" alt="Modular cardboard fabrication" loading="lazy" decoding="async" /><span class="cap">Modular fabrication</span></div>
+    <div class="frame zoom"><img src="assets/p33-2.webp" alt="Folded cardboard seating prototype" loading="lazy" decoding="async" /><span class="cap">Folded prototype</span></div>
+    <div class="frame zoom"><img src="assets/p34-1.webp" alt="Modular cardboard fabrication" loading="lazy" decoding="async" /><span class="cap">Modular fabrication</span></div>
     <div class="frame video"><iframe src="https://drive.google.com/file/d/1r335ibqyQzepphxZOv7entQl0iyaPR8p/preview" allow="autoplay" allowfullscreen loading="lazy" title="Modular seating iteration and testing video"></iframe><span class="cap">Iteration &amp; testing</span></div>
   </div>
 
@@ -394,14 +398,14 @@
     </div>
     <div class="reveal">
       <div class="jrow">
-        <div class="frame doc zoom" style="--ar:766/535;--g:1.4318"><img src="assets/seat-recline-ref.jpg" alt="Reference photography of reclined posture" loading="lazy" decoding="async" /><span class="cap">Recline reference</span></div>
-        <div class="frame doc zoom" style="--ar:763/374;--g:2.0401"><img src="assets/seat-recline-sketch.jpg" alt="Line sketch analysing the recline posture" loading="lazy" decoding="async" /><span class="cap">Recline mechanics</span></div>
-        <div class="frame doc zoom" style="--ar:1400/1127;--g:1.2422"><img src="assets/seat-posture-studies.jpg" alt="Red posture diagrams and blue figure studies of sitting positions" loading="lazy" decoding="async" /><span class="cap">Posture studies</span></div>
+        <div class="frame doc zoom" style="--ar:766/535;--g:1.4318"><img src="assets/seat-recline-ref.webp" alt="Reference photography of reclined posture" loading="lazy" decoding="async" /><span class="cap">Recline reference</span></div>
+        <div class="frame doc zoom" style="--ar:763/374;--g:2.0401"><img src="assets/seat-recline-sketch.webp" alt="Line sketch analysing the recline posture" loading="lazy" decoding="async" /><span class="cap">Recline mechanics</span></div>
+        <div class="frame doc zoom" style="--ar:1400/1127;--g:1.2422"><img src="assets/seat-posture-studies.webp" alt="Red posture diagrams and blue figure studies of sitting positions" loading="lazy" decoding="async" /><span class="cap">Posture studies</span></div>
       </div>
       <div class="jrow">
-        <div class="frame doc zoom" style="--ar:1400/1234;--g:1.1345"><img src="assets/seat-bodystorming.jpg" alt="Six bodystorming silhouettes testing recline angles against chair configurations" loading="lazy" decoding="async" /><span class="cap">Bodystorming six configurations</span></div>
-        <div class="frame doc zoom" style="--ar:1160/571;--g:2.0315"><img src="assets/seat-folding-photo.jpg" alt="Hand folding a patterned cardboard sample" loading="lazy" decoding="async" /><span class="cap">Folding the panels by hand</span></div>
-        <div class="frame doc zoom" style="--ar:1400/613;--g:2.2838"><img src="assets/seat-joint-diagrams.jpg" alt="Diagrams of the folding profile and the joint positions" loading="lazy" decoding="async" /><span class="cap">Folding profile and joints</span></div>
+        <div class="frame doc zoom" style="--ar:1400/1234;--g:1.1345"><img src="assets/seat-bodystorming.webp" alt="Six bodystorming silhouettes testing recline angles against chair configurations" loading="lazy" decoding="async" /><span class="cap">Bodystorming six configurations</span></div>
+        <div class="frame doc zoom" style="--ar:1160/571;--g:2.0315"><img src="assets/seat-folding-photo.webp" alt="Hand folding a patterned cardboard sample" loading="lazy" decoding="async" /><span class="cap">Folding the panels by hand</span></div>
+        <div class="frame doc zoom" style="--ar:1400/613;--g:2.2838"><img src="assets/seat-joint-diagrams.webp" alt="Diagrams of the folding profile and the joint positions" loading="lazy" decoding="async" /><span class="cap">Folding profile and joints</span></div>
       </div>
     </div>
 
@@ -411,7 +415,7 @@
     </div>
     <div class="reveal">
       <div class="jrow">
-        <div class="frame doc zoom" style="--ar:1400/506;--g:2.7668"><img src="assets/seat-prototyping.jpg" alt="Eight prototypes of foam rollers, joints, handles and folded panels" loading="lazy" decoding="async" /><span class="cap">Joints, handles, folded panels</span></div>
+        <div class="frame doc zoom" style="--ar:1400/506;--g:2.7668"><img src="assets/seat-prototyping.webp" alt="Eight prototypes of foam rollers, joints, handles and folded panels" loading="lazy" decoding="async" /><span class="cap">Joints, handles, folded panels</span></div>
       </div>
     </div>
 
@@ -421,8 +425,8 @@
     </div>
     <div class="reveal">
       <div class="jrow">
-        <div class="frame doc zoom" style="--ar:1248/1072;--g:1.1642"><img src="assets/seat-orthographic.jpg" alt="Top, front and side orthographic drawings with section A at 1 to 5" loading="lazy" decoding="async" /><span class="cap">Top, front, side and section, 1:5</span></div>
-        <div class="frame doc zoom" style="--ar:1400/1002;--g:1.3972"><img src="assets/seat-axonometric.jpg" alt="Exploded axonometric of the panels and joint hardware" loading="lazy" decoding="async" /><span class="cap">Exploded axonometric</span></div>
+        <div class="frame doc zoom" style="--ar:1248/1072;--g:1.1642"><img src="assets/seat-orthographic.webp" alt="Top, front and side orthographic drawings with section A at 1 to 5" loading="lazy" decoding="async" /><span class="cap">Top, front, side and section, 1:5</span></div>
+        <div class="frame doc zoom" style="--ar:1400/1002;--g:1.3972"><img src="assets/seat-axonometric.webp" alt="Exploded axonometric of the panels and joint hardware" loading="lazy" decoding="async" /><span class="cap">Exploded axonometric</span></div>
       </div>
     </div>
 
@@ -432,9 +436,9 @@
     </div>
     <div class="reveal">
       <div class="jrow">
-        <div class="frame doc zoom" style="--ar:1400/1268;--g:1.1041"><img src="assets/seat-fold-testing.jpg" alt="Folding the assembled chair flat in the studio" loading="lazy" decoding="async" /><span class="cap">Fold testing the assembly</span></div>
-        <div class="frame doc zoom" style="--ar:1400/811;--g:1.7263"><img src="assets/seat-support-testing.jpg" alt="Two views of a person reclining on the chair to test balance and support" loading="lazy" decoding="async" /><span class="cap">Balance and support testing</span></div>
-        <div class="frame doc zoom" style="--ar:1379/763;--g:1.8073"><img src="assets/seat-render-form.jpg" alt="Rendering of the folded chair with a wood surface" loading="lazy" decoding="async" /><span class="cap">The assembled form</span></div>
+        <div class="frame doc zoom" style="--ar:1400/1268;--g:1.1041"><img src="assets/seat-fold-testing.webp" alt="Folding the assembled chair flat in the studio" loading="lazy" decoding="async" /><span class="cap">Fold testing the assembly</span></div>
+        <div class="frame doc zoom" style="--ar:1400/811;--g:1.7263"><img src="assets/seat-support-testing.webp" alt="Two views of a person reclining on the chair to test balance and support" loading="lazy" decoding="async" /><span class="cap">Balance and support testing</span></div>
+        <div class="frame doc zoom" style="--ar:1379/763;--g:1.8073"><img src="assets/seat-render-form.webp" alt="Rendering of the folded chair with a wood surface" loading="lazy" decoding="async" /><span class="cap">The assembled form</span></div>
       </div>
     </div>
 
@@ -444,10 +448,10 @@
     </div>
     <div class="reveal">
       <div class="jrow">
-        <div class="frame doc zoom" style="--ar:943/554;--g:1.7022"><img src="assets/seat-mat-dark-aluminum.jpg" alt="Render of the chair in dark aluminium" loading="lazy" decoding="async" /><span class="cap">Dark aluminium</span></div>
-        <div class="frame doc zoom" style="--ar:940/554;--g:1.6968"><img src="assets/seat-mat-light-aluminum.jpg" alt="Render of the chair in light aluminium" loading="lazy" decoding="async" /><span class="cap">Light aluminium</span></div>
-        <div class="frame doc zoom" style="--ar:943/548;--g:1.7208"><img src="assets/seat-mat-wood.jpg" alt="Render of the chair in treated teak or pine" loading="lazy" decoding="async" /><span class="cap">Treated wood, teak or pine</span></div>
-        <div class="frame doc zoom" style="--ar:915/585;--g:1.5641"><img src="assets/seat-mat-polyester.jpg" alt="Render of the chair in recycled 600D polyester" loading="lazy" decoding="async" /><span class="cap">Recycled 600D polyester, selected</span></div>
+        <div class="frame doc zoom" style="--ar:943/554;--g:1.7022"><img src="assets/seat-mat-dark-aluminum.webp" alt="Render of the chair in dark aluminium" loading="lazy" decoding="async" /><span class="cap">Dark aluminium</span></div>
+        <div class="frame doc zoom" style="--ar:940/554;--g:1.6968"><img src="assets/seat-mat-light-aluminum.webp" alt="Render of the chair in light aluminium" loading="lazy" decoding="async" /><span class="cap">Light aluminium</span></div>
+        <div class="frame doc zoom" style="--ar:943/548;--g:1.7208"><img src="assets/seat-mat-wood.webp" alt="Render of the chair in treated teak or pine" loading="lazy" decoding="async" /><span class="cap">Treated wood, teak or pine</span></div>
+        <div class="frame doc zoom" style="--ar:915/585;--g:1.5641"><img src="assets/seat-mat-polyester.webp" alt="Render of the chair in recycled 600D polyester" loading="lazy" decoding="async" /><span class="cap">Recycled 600D polyester, selected</span></div>
       </div>
     </div>
 
@@ -457,11 +461,11 @@
     </div>
     <div class="reveal">
       <div class="jrow">
-        <div class="frame doc zoom" style="--ar:870/1165;--g:0.7468"><img src="assets/seat-carry-strap.jpg" alt="Carrying the folded chair on a back strap" loading="lazy" decoding="async" /><span class="cap">Back strap for travel</span></div>
-        <div class="frame doc zoom" style="--ar:921/1293;--g:0.7123"><img src="assets/seat-carry-beach.jpg" alt="Carrying the folded chair down a beach" loading="lazy" decoding="async" /><span class="cap">Lightweight to carry</span></div>
-        <div class="frame doc zoom" style="--ar:1286/1011;--g:1.2720"><img src="assets/seat-carry-cooler.jpg" alt="Two people carrying a beach cooler on the folded chair" loading="lazy" decoding="async" /><span class="cap">Carries a cooler</span></div>
-        <div class="frame doc zoom" style="--ar:1400/934;--g:1.4989"><img src="assets/seat-storage-panels.jpg" alt="Using the chair on a beach with a drink held in the panel" loading="lazy" decoding="async" /><span class="cap">Panels take a cup holder</span></div>
-        <div class="frame doc zoom" style="--ar:1396/958;--g:1.4572"><img src="assets/seat-render-beach.jpg" alt="Rendering of two people using the chair on a beach" loading="lazy" decoding="async" /><span class="cap">Rendered in its intended environment</span></div>
+        <div class="frame doc zoom" style="--ar:870/1165;--g:0.7468"><img src="assets/seat-carry-strap.webp" alt="Carrying the folded chair on a back strap" loading="lazy" decoding="async" /><span class="cap">Back strap for travel</span></div>
+        <div class="frame doc zoom" style="--ar:921/1293;--g:0.7123"><img src="assets/seat-carry-beach.webp" alt="Carrying the folded chair down a beach" loading="lazy" decoding="async" /><span class="cap">Lightweight to carry</span></div>
+        <div class="frame doc zoom" style="--ar:1286/1011;--g:1.2720"><img src="assets/seat-carry-cooler.webp" alt="Two people carrying a beach cooler on the folded chair" loading="lazy" decoding="async" /><span class="cap">Carries a cooler</span></div>
+        <div class="frame doc zoom" style="--ar:1400/934;--g:1.4989"><img src="assets/seat-storage-panels.webp" alt="Using the chair on a beach with a drink held in the panel" loading="lazy" decoding="async" /><span class="cap">Panels take a cup holder</span></div>
+        <div class="frame doc zoom" style="--ar:1396/958;--g:1.4572"><img src="assets/seat-render-beach.webp" alt="Rendering of two people using the chair on a beach" loading="lazy" decoding="async" /><span class="cap">Rendered in its intended environment</span></div>
       </div>
     </div>
 </section>
@@ -481,13 +485,13 @@
   </div>
 
   <div class="gal three reveal">
-    <div class="frame doc tall"><img src="assets/p39-2.jpg" alt="Hand-drawn Found Objects typeface alphabet" loading="lazy" decoding="async" /><span class="cap">“Found Objects” typeface</span></div>
-    <div class="frame doc"><img src="assets/p38-2.jpg" alt="Black and white op-art composition" loading="lazy" decoding="async" /><span class="cap">Op-art composition</span></div>
-    <div class="frame doc"><img src="assets/p39-1.jpg" alt="Photographic collage grid" loading="lazy" decoding="async" /><span class="cap">Photographic collage</span></div>
+    <div class="frame doc tall"><img src="assets/p39-2.webp" alt="Hand-drawn Found Objects typeface alphabet" loading="lazy" decoding="async" /><span class="cap">“Found Objects” typeface</span></div>
+    <div class="frame doc"><img src="assets/p38-2.webp" alt="Black and white op-art composition" loading="lazy" decoding="async" /><span class="cap">Op-art composition</span></div>
+    <div class="frame doc"><img src="assets/p39-1.webp" alt="Photographic collage grid" loading="lazy" decoding="async" /><span class="cap">Photographic collage</span></div>
   </div>
   <div class="gal two compact reveal">
-    <div class="frame zoom tall"><img src="assets/p41-1.jpg" alt="Colorful abstract graphic composition of a runner over a patterned field" loading="lazy" decoding="async" /><span class="cap">Color &amp; cut-out study</span></div>
-    <div class="frame zoom tall"><img src="assets/p41-2.jpg" alt="Colorful abstract graphic composition of a runner over wave forms" loading="lazy" decoding="async" /><span class="cap">Color &amp; cut-out study</span></div>
+    <div class="frame zoom tall"><img src="assets/p41-1.webp" alt="Colorful abstract graphic composition of a runner over a patterned field" loading="lazy" decoding="async" /><span class="cap">Color &amp; cut-out study</span></div>
+    <div class="frame zoom tall"><img src="assets/p41-2.webp" alt="Colorful abstract graphic composition of a runner over wave forms" loading="lazy" decoding="async" /><span class="cap">Color &amp; cut-out study</span></div>
   </div>
 </section>
 
@@ -575,7 +579,14 @@
   }
 }
 </script>
-<script type="module" src="scenes.js"></script>
+<script type="module">
+  /* The hero scene is decoration with a 1.3 MB dependency: let the page paint
+     and settle first, then bring it in. */
+  var start = function () { import('./scenes.js'); };
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 });
+  else window.addEventListener('load', function () { setTimeout(start, 200); });
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 
 </body>
 </html>

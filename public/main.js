@@ -9,9 +9,14 @@
     return reduceMotion || document.documentElement.getAttribute('data-motion') === 'off';
   }
 
-  /* ---------- Scroll reveal ---------- */
-  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window) {
+  /* ---------- Scroll reveal ----------
+     Browsers with animation-timeline handle this in CSS; skip the observer
+     entirely there rather than running both. */
+  var cssScrollDriven = window.CSS && CSS.supports && CSS.supports('animation-timeline', 'view()');
+  var reveals = cssScrollDriven ? [] : Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (cssScrollDriven) {
+    /* nothing to do: CSS drives it */
+  } else if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
@@ -89,23 +94,4 @@
     clips.forEach(function (v) { vio.observe(v); });
   }
 
-  /* ---------- Marquee drift ---------- */
-  var track = document.getElementById('marquee');
-  if (track) {
-    var mx = 0, halfW = 0, last = 0;
-    var measure = function () { halfW = track.scrollWidth / 2; };
-    measure();
-    window.addEventListener('resize', measure);
-    var tick = function (ts) {
-      if (!last) last = ts;
-      var dt = ts - last; last = ts;
-      if (!motionOff()) {
-        mx -= dt * 0.035;
-        if (halfW && -mx >= halfW) mx += halfW;
-        track.style.transform = 'translateX(' + mx + 'px)';
-      }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
 })();

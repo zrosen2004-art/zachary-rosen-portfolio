@@ -338,14 +338,10 @@ function heroCityScene(m) {
     const look = new THREE.Vector3(Math.cos(a + 1.15) * 55 + smX.v * 26, lerp(44, 16, p) - smY.v * 18, Math.sin(a + 1.15) * 55);
     lookCur.lerp(look, dt ? damp(4, dt) : 1);
     cam.lookAt(lookCur);
-    // looked up per update: switching scenes rewrites the HUD, replacing this node
-    if (frame++ % 12 === 0) {
-      const altEl = document.getElementById('heroAlt');
-      if (altEl) altEl.textContent = Math.round(alt) + 'M';
-    }
+
   }
   return {
-    scene, cam, hud: { rec: 'Drone cam · live', a: 'ALT <b id="heroAlt">148M</b>', b: '41°33′N · 72°39′W', mode: 'DUSK · GOLDEN HOUR' },
+    scene, cam,
     resize(w, h) { cam.aspect = w / h; cam.updateProjectionMatrix(); },
     update(dt, t) { place(t, dt); if (beaconMat) beaconMat.material.opacity = 0.35 + 0.55 * Math.abs(Math.sin(t * 1.7)); },
     place(t) { place(t, 0); },
@@ -455,7 +451,7 @@ function heroFabScene(m) {
   box(B(40, 25, 1.4), M.dark, 0, 32, 0, monitor);               // bezel
   const cadScreen = new THREE.Mesh(new THREE.PlaneGeometry(37, 22), new THREE.MeshBasicMaterial({ color: 0x1a2440 }));
   cadScreen.position.set(0, 32, 0.9); monitor.add(cadScreen);
-  screenFit('assets/p23-1.jpg', cadScreen, 37, 22);             // SolidWorks CAD
+  screenFit('assets/p23-1.webp', cadScreen, 37, 22);             // SolidWorks CAD
 
   /* display pedestals with procedural 3D product models (built, not photos) */
   const spin = [];
@@ -537,7 +533,7 @@ function heroFabScene(m) {
     spin.forEach((s, i) => { s.rotation.y = t * 0.4 + i; });
   }
   return {
-    scene, cam, hud: { rec: 'Fabrication lab · live', a: 'PRINT <b id="heroAlt">RUNNING</b>', b: 'LASER · CNC · SAND', mode: 'PRODUCT DESIGN & DEVELOPMENT' },
+    scene, cam,
     resize(w, h) { cam.aspect = w / h; cam.updateProjectionMatrix(); },
     update(dt, t) { place(t, dt); animate(dt, t); },
     place(t) { place(t, 0); animate(0, t); },
@@ -589,7 +585,7 @@ function heroGraphicScene(m) {
   const edgeMat = new THREE.MeshLambertMaterial({ color: 0xf2efe6 });
   const texLoader = new THREE.TextureLoader();
   /* real graphic-design work from the portfolio, mixed with generated compositions */
-  const realWork = ['assets/p39-2.jpg', 'assets/p38-2.jpg', 'assets/p39-1.jpg', 'assets/p41-1.jpg', 'assets/p41-2.jpg'];
+  const realWork = ['assets/p39-2.webp', 'assets/p38-2.webp', 'assets/p39-1.webp', 'assets/p41-1.webp', 'assets/p41-2.webp'];
   const BW = 30, BH = 40;
   for (let i = 0; i < N; i++) {
     const a = (i / N) * Math.PI * 2;
@@ -644,7 +640,7 @@ function heroGraphicScene(m) {
     cubes.forEach(c => { c.rotation.x += (dt || 0.016) * c.userData.sp; c.rotation.y += (dt || 0.016) * c.userData.sp * 0.7; });
   }
   return {
-    scene, cam, hud: { rec: 'Studio · live', a: 'TYPE <b id="heroAlt">SET</b>', b: 'IMAGE · SYSTEM', mode: 'GRAPHIC DESIGN' },
+    scene, cam,
     resize(w, h) { cam.aspect = w / h; cam.updateProjectionMatrix(); },
     update(dt, t) { place(t, dt); animate(dt, t); },
     place(t) { place(t, 0); animate(0, t); },
@@ -655,28 +651,15 @@ register(document.getElementById('heroCanvas'), (m) => {
   const scenes = [heroCityScene(m), heroFabScene(m), heroGraphicScene(m)];
   let active = 0;
   const sceneEl = document.querySelector('.hero__scene');
-  const recEl = document.getElementById('heroHudRec');
-  const aEl = document.getElementById('heroHudA');
-  const bEl = document.getElementById('heroHudB');
-  const modeEl = document.getElementById('heroHudMode');
 
-  function applyHud(i) {
-    const h = scenes[i].hud;
-    if (recEl) recEl.textContent = h.rec;
-    if (aEl) aEl.innerHTML = h.a;
-    if (bEl) bEl.textContent = h.b;
-    if (modeEl) modeEl.textContent = h.mode;
-  }
-  applyHud(0);
-
-  const btns = Array.prototype.slice.call(document.querySelectorAll('.hero__gallery button'));
+  const btns = Array.prototype.slice.call(document.querySelectorAll('.hero__scenes button'));
   btns.forEach(btn => btn.addEventListener('click', () => {
     const i = parseInt(btn.dataset.scene, 10);
     if (i === active) return;
     btns.forEach(b => { const on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     if (sceneEl) sceneEl.classList.add('switching');
     setTimeout(() => {
-      active = i; applyHud(i);
+      active = i;
       if (motionOff() && scenes[active].place) { scenes[active].place(4); m.renderer.render(scenes[active].scene, scenes[active].cam); }
       if (sceneEl) sceneEl.classList.remove('switching');
     }, 260);

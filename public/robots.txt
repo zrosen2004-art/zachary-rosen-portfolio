@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zachary-rosen.vercel.app/sitemap.xml
