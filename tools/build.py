@@ -22,6 +22,9 @@ PROJECTS = [
     ('p01', 'foundations-of-form',  'Foundations of Form',
      'Product Design I in full: measured site observation, a vocabulary of form in plastilina, paper and copper wire, and the purpose-built salt carving tool it all led to.',
      'assets/p06-1.webp'),
+    ('p09', 'clawed-hopper',        'The Clawed Hopper',
+     'A hopper that stores elastic potential energy in its legs and releases it through a trigger to launch itself.',
+     'assets/claw-final.webp'),
     ('p02', 'ladder-climber',       'Ladder Climber',
      'A motor-driven machine engineered to climb a runged ladder, built with a joint-based gripping mechanism.',
      'assets/p11-1.webp'),
@@ -43,9 +46,6 @@ PROJECTS = [
     ('p08', 'type-in-motion',       'Type in Motion',
      'A hand-built typeface, op-art compositions and photographic collage. Type, image and movement.',
      'assets/p41-1.webp'),
-    ('p09', 'clawed-hopper',        'The Clawed Hopper',
-     'A hopper that stores elastic potential energy in its legs and releases it through a trigger to launch itself.',
-     'assets/claw-final.webp'),
     ('p10', 'hopper-mechanism',     'Gear & Pendulum Hopper',
      'A timed hopping mechanism: a gear and pendulum pops a balloon after an eight second delay. Hopped 11 cm at 23.4 percent efficiency.',
      'assets/hop-final.webp'),
@@ -346,6 +346,8 @@ def main():
     for i, (pid, slug, title, desc, thumb) in enumerate(PROJECTS):
         body = rootify(parts[pid])
         body = body.replace('<section class="project wrap"', '<section class="project project--page wrap"', 1)
+        body = re.sub(r'<span class="project__num">\d+</span>',
+                      '<span class="project__num">%02d</span>' % (i + 1), body, count=1)
         # the lead image morphs from the index thumbnail
         body = body.replace('src="/%s"' % thumb, 'src="/%s" style="view-transition-name:proj-%s"' % (thumb, slug), 1)
         # the step list sits after the header, as a roadmap for the media below
