@@ -235,6 +235,8 @@ section { position: relative; }
 @media (max-width: 720px){ .project__top { top: 58px; } .project__top .project__disc { display: none; } }
 .project__num { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 9vw, 150px); line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px var(--line-strong); }
 .project__title { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 8.5vw, 132px); line-height: 0.88; letter-spacing: -0.035em; }
+.project__role { color: var(--text-2); margin-top: 6px; }
+.project__role b { color: var(--accent); font-weight: 400; margin-right: 10px; }
 .project__sub { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(24px,4vw,60px); margin-top: 18px; align-items: start; }
 .project__desc { font-size: clamp(17px,1.5vw,21px); line-height: 1.45; max-width: 62ch; }
 .project__desc.lead-in { max-width: 64ch; margin-bottom: 18px; }
