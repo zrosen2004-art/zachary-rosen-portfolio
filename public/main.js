@@ -60,12 +60,14 @@
   /* ---------- Progress bar + nav state ---------- */
   var bar = document.getElementById('scrollbar');
   var nav = document.getElementById('nav');
-  var heroH = function () { return hero ? hero.offsetHeight : 600; };
+  /* Project and about pages have no hero behind the nav, so it is a solid bar
+     from the first pixel; on the home page it only solidifies past the hero. */
+  if (nav && !hero) nav.classList.add('solid');
   function onScroll() {
     var st = window.pageYOffset || document.documentElement.scrollTop;
     var docH = document.documentElement.scrollHeight - window.innerHeight;
     if (bar) bar.style.width = (docH > 0 ? (st / docH) * 100 : 0) + '%';
-    if (nav) nav.classList.toggle('solid', st > heroH() - 90);
+    if (nav && hero) nav.classList.toggle('solid', st > hero.offsetHeight - 90);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

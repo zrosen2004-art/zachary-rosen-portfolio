@@ -66,11 +66,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* =====================  NAV  ===================== */
 .nav {
   position: fixed; inset: 0 0 auto 0; z-index: 100;
-  display: flex; align-items: center; justify-content: flex-end;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
   padding: 18px var(--pad);
   mix-blend-mode: difference; color: #fff;
 }
-.nav.solid { mix-blend-mode: normal; }
+/* Once there is content behind it, the nav becomes a real bar. Without this
+   the wordmark and links sit directly on running text. */
+.nav.solid {
+  mix-blend-mode: normal;
+  background: rgba(10, 14, 29, 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
 .nav__links { display: flex; gap: clamp(14px, 2.2vw, 38px); align-items: center; }
 .nav__links a { position: relative; }
 .nav__links a::after {
@@ -255,6 +262,35 @@ section { position: relative; }
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.32s; }
+
+
+/* home link, top left */
+.nav__home {
+  font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+  letter-spacing: -0.01em; white-space: nowrap;
+}
+.nav__home:hover { color: var(--accent); }
+@media (max-width: 520px){ .nav__home { font-size: 0.9rem; } }
+
+/* step-by-step process, the one place numbering is genuinely a sequence */
+.process { padding-block: clamp(26px, 4vh, 44px) clamp(20px, 3vh, 34px); }
+.process__title { color: var(--accent); margin-bottom: clamp(16px, 2.5vh, 24px); }
+.process__list { list-style: none; counter-reset: step; display: grid; gap: 2px; max-width: 78ch; }
+.process__list li {
+  counter-increment: step; display: grid; grid-template-columns: 46px 1fr; gap: 4px 18px;
+  padding: 16px 0; border-top: 1px solid var(--line);
+}
+.process__list li::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em;
+  color: var(--text-3); padding-top: 5px;
+}
+.process__list h3 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(17px, 1.5vw, 21px);
+  letter-spacing: -0.01em;
+}
+.process__list p { grid-column: 2; color: var(--text-2); font-size: clamp(15px, 1.25vw, 17px); line-height: 1.5; margin-top: 2px; }
+@media (max-width: 620px){ .process__list li { grid-template-columns: 34px 1fr; } }
 
 /* =====================  PROJECT  ===================== */
 .project { padding-block: clamp(70px,12vh,170px); border-top: 1px solid var(--line); }
