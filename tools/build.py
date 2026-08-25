@@ -61,6 +61,9 @@ PROJECTS = [
     ('p14', 'form-studies',          'Form Studies',
      'Rectilinear, curvilinear and compound forms, planar construction driven by a verb, and the eleven elemental curves in copper wire.',
      'assets/pd-droop.webp'),
+    ('p15', 'wright-precedent',     'Wright: A Precedent Study',
+     'Research into Frank Lloyd Wright and the Taliesin Barrel Chair, made before designing a chair of my own.',
+     'assets/p33-2.webp'),
 ]
 
 # ---------------------------------------------------------------- source parts
@@ -193,7 +196,7 @@ def work_index():
     return '''<section class="wrap" id="work">
   <div class="section-head reveal">
     <h2>Selected Work</h2>
-    <span class="idx mono">14 Projects &middot; 2022 to 2027</span>
+    <span class="idx mono">15 Projects &middot; 2022 to 2027</span>
   </div>
 
   <div class="index" id="indexList">
@@ -293,6 +296,13 @@ PROCESS = {
   ('First prototype', 'Moved the weight to the back of the wire holding the gear to line up with the planned hop.'),
   ('Second prototype', 'A 3D-printed cylinder added as a spindle for the weight, which cut the time the safety pin took to reach the balloon.'),
   ('Final build and measure', 'Graphite on the gear and catch to cut friction, an interlocking frame that could take the load, then energy calculations against the measured hop.'),
+ ],
+ 'p15': [
+  ('Early influences', 'Where Wright\u2019s way of designing came from, before the buildings anyone knows.'),
+  ('The principles', 'Organic architecture and integration with nature; functionality and harmony as tests a design has to pass.'),
+  ('The buildings', 'Fallingwater as residential architecture, the Robie House as Prairie School, the Guggenheim as an argument for the spiral.'),
+  ('One object', 'The Taliesin Barrel Chair, and the construction drawings that explain how it is put together.'),
+  ('Carry it forward', 'The study finished; designing a chair of my own started.'),
  ],
  'p13': [
   ('Observe the site', 'Architectural observation and sketching, before any design decisions.'),

@@ -242,6 +242,10 @@ section { position: relative; }
   font-size: clamp(46px, 9vw, 128px); line-height: 0.9; text-transform: uppercase; margin: 0;
 }
 
+/* cross-reference between related projects */
+.xlink { color: var(--accent); border-bottom: 1px solid rgba(255,158,100,0.4); transition: border-color .3s var(--ease); }
+.xlink:hover { border-bottom-color: var(--accent); }
+
 /* previous / next between projects */
 .pager {
   display: grid; grid-template-columns: 1fr 1fr; gap: 16px;

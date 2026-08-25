@@ -13,10 +13,10 @@
     p04: 'empire-shade', p05: 'lithophane-lamp', p06: 'led-stadium',
     p07: 'modular-seating', p08: 'type-in-motion', p09: 'clawed-hopper',
     p10: 'hopper-mechanism', p11: 'brasilia-cathedral', p12: 'long-span-roof',
-    p13: 'architectural-observation', p14: 'form-studies'
+    p13: 'architectural-observation', p14: 'form-studies', p15: 'wright-precedent'
   };
   if (/^\/(index\.html)?$/.test(location.pathname)) {
-    var legacyMatch = location.hash.match(/^#(p(?:0[1-9]|1[0-4]))$/);
+    var legacyMatch = location.hash.match(/^#(p(?:0[1-9]|1[0-5]))$/);
     if (legacyMatch && LEGACY[legacyMatch[1]]) {
       location.replace('/work/' + LEGACY[legacyMatch[1]]);
       return;
