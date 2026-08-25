@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zachary Rosen · Designer, Maker &amp; Engineer</title>
+<meta name="description" content="Portfolio of Zachary Rosen: product design, mechanical engineering, digital fabrication, drawing, and graphic design. Dual majors in Design &amp; Engineering Studies and Art Studio at Wesleyan University, Class of 2027." />
+<meta name="author" content="Zachary Rosen" />
+<meta name="theme-color" content="#0a0e1d" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Zachary Rosen · Designer, Maker &amp; Engineer" />
+<meta property="og:description" content="Product design, mechanical engineering, digital fabrication, drawing, and graphic design. Wesleyan University, Class of 2027." />
+<meta property="og:url" content="https://zachary-rosen.vercel.app/" />
+<meta property="og:image" content="https://zachary-rosen.vercel.app/assets/p30-1.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="The LED Stadium installation lit in blue and red" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Zachary Rosen · Designer, Maker &amp; Engineer" />
+<meta name="twitter:description" content="Product design, mechanical engineering, digital fabrication, drawing, and graphic design. Wesleyan University, Class of 2027." />
+<meta name="twitter:image" content="https://zachary-rosen.vercel.app/assets/p30-1.jpg" />
+
+<link rel="canonical" href="https://zachary-rosen.vercel.app/" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="fonts/archivo-2d6953d7.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="styles.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Zachary Rosen",
+  "url": "https://zachary-rosen.vercel.app/",
+  "jobTitle": "Designer, Maker & Engineer",
+  "email": "mailto:zrosen2004@gmail.com",
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Wesleyan University" },
+  "knowsAbout": ["Product Design", "Mechanical Design", "Digital Fabrication", "Graphic Design", "Marketing"]
+}
+</script>
+
+<noscript><style>
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .hero__title .line > span { transform: none !important; }
+</style></noscript>
+</head>
+<body>
+
+<div class="scrollbar" id="scrollbar"></div>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" id="nav">
+  <div class="nav__links">
+    <a href="#work" class="hide-sm">Work</a>
+    <a href="#about-intro" class="hide-sm">About</a>
+    <a href="#contact" class="nav__cta">Get in touch →</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero wrap" id="top">
+  <div class="hero__scene" aria-hidden="true">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero__fade"></div>
+  </div>
+
+  <p class="hero__meta mono">Wesleyan University &middot; Design &amp; Engineering Studies + Art Studio &middot; Class of 2027</p>
+
+  <h1 class="hero__title" aria-label="Zachary Rosen">
+    <span class="line"><span>Zachary</span></span>
+    <span class="line"><span class="stroke">Rosen</span></span>
+  </h1>
+
+  <p class="hero__lede">Designer, engineer and aspiring marketer building products, brands &amp; stories behind them.</p>
+
+  <div class="hero__cta">
+    <a href="#work" class="btn btn--primary">See the work</a>
+    <a href="#contact" class="btn">Get in touch</a>
+  </div>
+
+  <div class="hero__foot">
+    <div class="hero__scenes" role="group" aria-label="Background scene">
+      <span class="hero__scenes-label mono">Live scene</span>
+      <button type="button" class="on" data-scene="0" aria-pressed="true">Architecture</button>
+      <button type="button" data-scene="1" aria-pressed="false">Fabrication</button>
+      <button type="button" data-scene="2" aria-pressed="false">Graphic</button>
+    </div>
+    <span class="hero__credit mono">Hand-coded WebGL &middot; three.js</span>
+  </div>
+</header>
+
+<!-- ===== INTRO ===== -->
+<section class="intro wrap" id="about-intro">
+  <div class="intro__grid reveal">
+    <div class="intro__photo">
+      <img src="assets/portrait.webp" alt="Portrait of Zachary Rosen" width="1254" height="1254" loading="lazy" decoding="async" />
+      <span class="tag mono">Zachary Rosen</span>
+    </div>
+    <div class="intro__text">
+      <p class="intro__big">I’m a student from Wesleyan University with dual majors in <b>Design &amp; Engineering Studies</b> and <b>Art Studio</b>. I’m fascinated by the full process of designing products, from the first sketch to the story that <b>people get to see and enjoy</b>, and by how <b>AI</b> is reshaping the way we design and sell ideas.</p>
+      <div class="intro__cols">
+        <div>
+          <h4>What I do</h4>
+          <p>I research, sketch, model, and fabricate, moving from moodboard to CAD to a finished object, then frame how it’s positioned and sold. I like briefs where engineering rigor, visual craft, and a sharp marketing story all have to meet.</p>
+        </div>
+        <div>
+          <h4>What I’m after</h4>
+          <p>A team where I can design products and the ideas that carry them to market, putting my curiosity about marketing and emerging AI tools to work alongside people who sweat the details.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORK INDEX ===== -->
+<section class="wrap" id="work">
+  <div class="section-head reveal">
+    <h2>Selected Work</h2>
+    <span class="idx mono">08 Projects · 2022 to 2027</span>
+  </div>
+
+  <div class="index" id="indexList">
+    <a class="index__row" href="#p01">
+      <span class="n">01</span><span class="t">Salt Brick Tool</span><span class="meta">Product Design I · IDEA 160</span><span class="arrow mono">→</span>
+    </a>
+    <a class="index__row" href="#p02">
+      <span class="n">02</span><span class="t">Ladder Climber</span><span class="meta">Mechanical Design · IDEA 170</span><span class="arrow mono">→</span>
+    </a>
+    <a class="index__row" href="#p03">
+      <span class="n">03</span><span class="t">Observational Drawing</span><span class="meta">Drawing I · ARST 131</span><span class="arrow mono">→</span>
+    </a>
+    <a class="index__row" href="#p04">
+      <span class="n">04</span><span class="t">The Empire Shade</span><span class="meta">Interdisciplinary Lab · IDEA 292</span><span class="arrow mono">→</span>
+    </a>
+    <a class="index__row" href="#p05">
+      <span class="n">05</span><span class="t">Lithophane Lamp</span><span class="meta">Interdisciplinary Lab · IDEA 292</span><span class="arrow mono">→</span>
+    </a>
+    <a class="index__row" href="#p06">
+      <span class="n">06</span><span class="t">LED Stadium</span><span class="meta">Interdisciplinary Lab · IDEA 292</span><span class="arrow mono">→</span>
+    </a>
+    <a class="index__row" href="#p07">
+      <span class="n">07</span><span class="t">Modular Seating</span><span class="meta">Regenerative Design · ARST 370</span><span class="arrow mono">→</span>
+    </a>
+    <a class="index__row" href="#p08">
+      <span class="n">08</span><span class="t">Type in Motion</span><span class="meta">Graphic Design · IDEA 243</span><span class="arrow mono">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ===== PROJECT 01 — SALT BRICK TOOL ===== -->
+<section class="project wrap" id="p01">
+  <div class="project__top mono"><span class="project__course">Product Design I · IDEA 160</span><span class="project__disc hide-sm">Form · Tooling · CAD</span></div>
+  <div class="project__head">
+    <div class="reveal"><span class="project__num">01</span></div>
+    <h2 class="project__title reveal">Salt Brick Tool</h2>
+    <p class="project__role mono reveal"><b>Role</b> Creator, individual project</p>
+    <div class="project__sub">
+      <p class="project__desc reveal">My introduction to design thinking and product development. Briefed to carve a block of salt, I studied material intentionality and form, built moodboards, then designed and prototyped a purpose-built carving tool, translating hand-formed plastilina studies into precise digital fabrications.</p>
+      <div class="project__tags reveal">
+        <span class="tag-pill">Rhino 3D</span><span class="tag-pill">Illustrator</span><span class="tag-pill">Photoshop</span><span class="tag-pill">Plastilina Modeling</span><span class="tag-pill">Exploded Axonometric</span>
+      </div>
+      <p class="project__outcome reveal"><b>Outcome</b>The tool worked, carving the salt block the way the design intended.</p>
+    </div>
+  </div>
+
+  <div class="feature reveal zoom" data-parallax>
+    <img class="pimg" src="assets/p06-1.webp" alt="Plastilina form studies for the carving tool" loading="lazy" decoding="async" />
+    <span class="cap">Plastilina form studies → digital fabrication</span>
+  </div>
+
+  <div class="gal three reveal">
+    <div class="frame zoom"><img src="assets/p07-1.webp" alt="Abstract carved form studies" loading="lazy" decoding="async" /><span class="cap">Studies in material intentionality, curved &amp; rectilinear forms</span></div>
+    <div class="frame zoom"><img src="assets/p05-3.webp" alt="Digital 3D form exploration in Rhino" loading="lazy" decoding="async" /><span class="cap">Rhino 3D models to ideate potential tools</span></div>
+    <div class="frame doc"><img src="assets/p06-2.webp" alt="Inspiration board for the carving tool" loading="lazy" decoding="async" /><span class="cap">Moodboards into an inspiration board for the tool</span></div>
+  </div>
+  <div class="gal r-l reveal">
+    <div class="frame zoom"><img src="assets/p05-4.webp" alt="Tool concept renders" loading="lazy" decoding="async" /><span class="cap">Plastilina models translated into digital fabrications</span></div>
+    <div class="frame doc"><img src="assets/p08-1.webp" alt="Exploded axonometric line drawing" loading="lazy" decoding="async" /><span class="cap">Exploded axonometric views in Rhino 3D &amp; Illustrator</span></div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 02 — LADDER CLIMBER ===== -->
+<section class="project wrap" id="p02">
+  <div class="project__top mono"><span class="project__course">Mechanical Design &amp; Engineering · IDEA 170</span><span class="project__disc hide-sm">Mechanism · Physics · Team Build</span></div>
+  <div class="project__head">
+    <div class="reveal"><span class="project__num">02</span></div>
+    <h2 class="project__title reveal">Ladder Climber</h2>
+    <p class="project__role mono reveal"><b>Role</b> Co-creator, team project</p>
+    <div class="project__sub">
+      <p class="project__desc reveal">A motor-driven machine engineered to climb a runged ladder. Working as a team, I moved from simple prototypes to engineering sketches and assembly, identifying a joint-based mechanism that could grip, pull, and successfully scale the rungs using sound physics and a lot of iteration.</p>
+      <div class="project__tags reveal">
+        <span class="tag-pill">Mechanism Design</span><span class="tag-pill">Engineering Sketching</span><span class="tag-pill">Prototyping</span><span class="tag-pill">Laser Cutting</span><span class="tag-pill">Team Build</span>
+      </div>
+      <p class="project__outcome reveal"><b>Outcome</b>The machine climbed. The joint-based mechanism gripped and pulled the build up the rungs under its own power.</p>
+    </div>
+  </div>
+
+  <div class="gal two reveal">
+    <div class="frame clip tall">
+      <video poster="assets/ladder-climb-poster.webp" muted loop playsinline preload="none"
+             aria-label="The ladder climber gripping and pulling itself up the rungs">
+        <source src="assets/ladder-climb.mp4" type="video/mp4" />
+        <source src="assets/ladder-climb.webm" type="video/webm" />
+      </video>
+      <span class="cap">Motor driven, gripping and pulling up the rungs</span>
+    </div>
+    <div class="frame zoom tall"><img src="assets/p11-1.webp" alt="The climbing robot scaling a runged ladder" loading="lazy" decoding="async" /><span class="cap">A robot designed to climb a runged ladder</span></div>
+  </div>
+
+  <div class="gal three reveal">
+    <div class="frame zoom"><img src="assets/p10-1.webp" alt="Wooden joint mechanism prototype in hand" loading="lazy" decoding="async" /><span class="cap">From simple prototyping to a joint-based build</span></div>
+    <div class="frame doc"><img src="assets/p10-2.webp" alt="Engineering sketches on a whiteboard" loading="lazy" decoding="async" /><span class="cap">Engineering sketches and design iterations</span></div>
+    <div class="frame zoom"><img src="assets/p12-1.webp" alt="Laser-cut assembled machine" loading="lazy" decoding="async" /><span class="cap">Prototype assembly that successfully climbs the rungs</span></div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 03 — DRAWING ===== -->
+<section class="project wrap" id="p03">
+  <div class="project__top mono"><span class="project__course">Drawing I · ARST 131</span><span class="project__disc hide-sm">Observation · Line · Form</span></div>
+  <div class="project__head">
+    <div class="reveal"><span class="project__num">03</span></div>
+    <h2 class="project__title reveal">Observational Drawing</h2>
+    <p class="project__role mono reveal"><b>Role</b> Creator, individual studio work</p>
+    <div class="project__sub">
+      <p class="project__desc reveal">An intensive introduction to the practice of drawing that trained my eye to translate what it sees into line, tone, and color. Working in charcoal and soft pastel, subjects ranged from inanimate still lifes to animate, live human models, pushing each study from observation toward expression.</p>
+      <div class="project__tags reveal">
+        <span class="tag-pill">Charcoal</span><span class="tag-pill">Soft Pastel</span><span class="tag-pill">Figure Studies</span><span class="tag-pill">Still Life</span><span class="tag-pill">Gesture &amp; Color</span>
+      </div>
+      <p class="project__outcome reveal"><b>Outcome</b>The course taught me to use my eyes as a technical tool, and to translate what I saw into deliberate hand movements and techniques.</p>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <p class="mono subhead">Soft pastel · live figure &amp; abstraction</p>
+    <div class="gal three">
+      <div class="frame zoom tall"><img src="assets/draw-1.webp" alt="Soft pastel figure study in coral, pink and green" loading="lazy" decoding="async" /><span class="cap">Figure in coral &amp; green</span></div>
+      <div class="frame zoom tall fit"><img src="assets/draw-2.webp" alt="Abstract soft pastel study in red and green on kraft paper" loading="lazy" decoding="async" /><span class="cap">Abstracted form study</span></div>
+      <div class="frame zoom tall"><img src="assets/draw-3.webp" alt="Soft pastel figure in greens on black paper" loading="lazy" decoding="async" /><span class="cap">Seated figure, greens on black</span></div>
+    </div>
+  </div>
+  <div class="gal three reveal">
+    <div class="frame zoom tall"><img src="assets/draw-4.webp" alt="Soft pastel seated figure in orange and blue on kraft paper" loading="lazy" decoding="async" /><span class="cap">Seated figure, orange &amp; blue</span></div>
+    <div class="frame zoom tall"><img src="assets/draw-5.webp" alt="Soft pastel figure with raised arms in blue and white" loading="lazy" decoding="async" /><span class="cap">Figure with raised arms</span></div>
+    <div class="frame zoom tall"><img src="assets/draw-6.webp" alt="Soft pastel reclining figure in grey, red and green on dark paper" loading="lazy" decoding="async" /><span class="cap">Reclining figure on dark ground</span></div>
+  </div>
+
+  <div class="reveal block-gap">
+    <p class="mono subhead">Charcoal · tonal observation</p>
+    <div class="gal r-l align-start">
+      <div class="frame zoom tall"><img src="assets/draw-7.webp" alt="Charcoal portrait of a woman with strong directional light" loading="lazy" decoding="async" /><span class="cap">Portrait study in charcoal</span></div>
+      <div class="frame zoom"><img src="assets/draw-8.jpg" alt="Charcoal still life of three pears" loading="lazy" decoding="async" /><span class="cap">Pears, a study in light &amp; mass</span></div>
+    </div>
+  </div>
+
+  <div class="showcase reveal block-gap">
+    <div class="frame zoom portrait-tall"><img src="assets/draw-9.webp" alt="Full-length painted self-portrait of the artist seated in blue, against Matisse-style foliage and a patterned tile floor" loading="lazy" decoding="async" /><span class="cap">Self-portrait inspired by Pablo Picasso and Henri Matisse</span></div>
+    <div class="showcase__txt">
+      <span class="kicker">Self-portrait</span>
+      <p class="lead">A full-length self-portrait inspired by Pablo Picasso and Henri Matisse.</p>
+      <p class="note">Picasso’s Blue Period palette and seated pose meet Matisse’s cut-out foliage and flattened, patterned ground, two influences folded into a single observational study of myself.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 04 — EMPIRE SHADE ===== -->
+<section class="project wrap" id="p04">
+  <div class="project__top mono"><span class="project__course">Interdisciplinary Project Lab · IDEA 292</span><span class="project__disc hide-sm">Light · Material · Folded Form</span></div>
+  <div class="project__head">
+    <div class="reveal"><span class="project__num">04</span></div>
+    <h2 class="project__title reveal">The Empire Shade</h2>
+    <p class="project__role mono reveal"><b>Role</b> Creator, individual project, following a team teardown</p>
+    <div class="project__sub">
+      <p class="project__desc reveal">A lampshade inspired by New York architecture and built as a homage to my hometown. I designed my own take on the Chrysler / Rockefeller Art Deco silhouette: a torch-like form whose folds control how light behaves, blocking the direct glare, guiding concentrated light downward, and releasing it freely upward.</p>
+      <div class="project__tags reveal">
+        <span class="tag-pill">Illustrator</span><span class="tag-pill">Folded Construction</span><span class="tag-pill">Light Diffusion</span><span class="tag-pill">Art Deco</span>
+      </div>
+      <p class="project__outcome reveal"><b>Outcome</b>The finished shade handled the light the way I expected, but it took four prototypes, each with different styles of cuts and folds, to get there.</p>
+    </div>
+  </div>
+
+  <div class="showcase reveal">
+    <div class="frame zoom"><img src="assets/p22-1.webp" alt="The Empire Shade illuminated, revealing its Art Deco folded form" loading="lazy" decoding="async" /><span class="cap">Final illumination, fully assembled</span></div>
+    <div class="showcase__txt">
+      <span class="kicker">Final piece</span>
+      <p class="lead">The shade blocks the direct glare, guides concentrated light downward, and releases it freely upward.</p>
+      <p class="note">A torch-like silhouette drawn from the Art Deco towers of New York, where every fold is doing a job: shaping how the light reads from across a room.</p>
+    </div>
+  </div>
+
+  <div class="gal three reveal">
+    <div class="frame doc"><img src="assets/p18-1.webp" alt="Folding template developed in Illustrator" loading="lazy" decoding="async" /><span class="cap">Unifying the design in Adobe Illustrator</span></div>
+    <div class="frame zoom"><img src="assets/p19-1.webp" alt="Cutting and scoring the shade" loading="lazy" decoding="async" /><span class="cap">A simpler, more cohesive take on the previous design</span></div>
+    <div class="frame zoom"><img src="assets/p20-1.webp" alt="Bending the folds to give the form depth" loading="lazy" decoding="async" /><span class="cap">Bending the folds to realize the form’s depth and character</span></div>
+  </div>
+  <div class="gal l-r reveal">
+    <div class="frame zoom"><img src="assets/p21-1.webp" alt="Assembling and mounting the shade for testing" loading="lazy" decoding="async" /><span class="cap">Mounting the shade to test the shade-and-bulb interaction</span></div>
+    <div class="frame zoom"><img src="assets/p22-2.webp" alt="Empire Shade mounted on board for light testing" loading="lazy" decoding="async" /><span class="cap">Testing light diffusion against the design intent</span></div>
+  </div>
+
+  <div class="reveal block-gap">
+    <p class="project__desc lead-in"><span class="mono accent">Research lead-in&nbsp;/&nbsp;</span>The shade grew out of a team teardown of a 20th-century lamp, dissecting the assembly to understand how a shade limits a bulb’s brightness and diffuses it into a gentle, intentional light source.</p>
+    <div class="gal two">
+      <div class="frame zoom"><img src="assets/p15-1.webp" alt="Dissection of a vintage lamp shade" loading="lazy" decoding="async" /><span class="cap">Dissecting and analyzing the components of a 20th-century shade</span></div>
+      <div class="frame doc"><img src="assets/p16-1.webp" alt="Component sketches of the dissected lamp" loading="lazy" decoding="async" /><span class="cap">Sketching each piece to map where and why it was assembled</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 05 — LITHOPHANE ===== -->
+<section class="project wrap" id="p05">
+  <div class="project__top mono"><span class="project__course">Interdisciplinary Project Lab · IDEA 292</span><span class="project__disc hide-sm">CAD · CNC · Electronics · 3D Print</span></div>
+  <div class="project__head">
+    <div class="reveal"><span class="project__num">05</span></div>
+    <h2 class="project__title reveal">Lithophane Lighting System</h2>
+    <p class="project__role mono reveal"><b>Role</b> Creator, individual project</p>
+    <div class="project__sub">
+      <p class="project__desc reveal">A complete, trophy-like lighting system whose embedded imagery only emerges when lit. I modeled the shade and circuit traces in SolidWorks, CNC-routed the pocket and base, soldered the wiring, LEDs, resistors, and dimmer, then 3D-printed the translucent lithophane shade and assembled it all into a working lamp.</p>
+      <div class="project__tags reveal">
+        <span class="tag-pill">SolidWorks</span><span class="tag-pill">CNC Routing</span><span class="tag-pill">Soldering</span><span class="tag-pill">3D Printing</span><span class="tag-pill">Lithophane</span>
+      </div>
+      <p class="project__outcome reveal"><b>Outcome</b>The embedded image read clearly once the lamp was lit.</p>
+    </div>
+  </div>
+
+  <div class="feature reveal" data-parallax>
+    <img class="pimg" src="assets/p27-1.webp" alt="The lithophane lamp illuminated, its embedded imagery emerging" loading="lazy" decoding="async" />
+    <span class="cap">Final illumination: the embedded imagery revealed by the light</span>
+  </div>
+
+  <div class="gal three reveal align-start">
+    <div class="frame doc tall"><img src="assets/p23-1.webp" alt="SolidWorks model of the shade and circuit traces" loading="lazy" decoding="async" /><span class="cap">SolidWorks: a trophy-like shade and circuit-board traces</span></div>
+    <div class="frame zoom"><img src="assets/p24-1.webp" alt="CNC-routed circuit base with installed electronics" loading="lazy" decoding="async" /><span class="cap">CNC-routed pocket and traces; soldered wiring, LEDs, dimmer</span></div>
+    <div class="frame zoom"><img src="assets/p25-1.webp" alt="3D-printed translucent lithophane shade" loading="lazy" decoding="async" /><span class="cap">Shade sent to the 3D printer to fabricate</span></div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 06 — LED STADIUM ===== -->
+<section class="project wrap" id="p06">
+  <div class="project__top mono"><span class="project__course">Interdisciplinary Project Lab · IDEA 292</span><span class="project__disc hide-sm">Creative Coding · LEDs · Fabrication</span></div>
+  <div class="project__head">
+    <div class="reveal"><span class="project__num">06</span></div>
+    <h2 class="project__title reveal">LED Stadium</h2>
+    <p class="project__role mono reveal"><b>Role</b> Creator, individual project</p>
+    <div class="project__sub">
+      <p class="project__desc reveal">A coded, ring-shaped LED installation built like a miniature stadium. Starting from sketches and a 3D-printed structure, I wired and programmed addressable LEDs to animate light around the bowl, exploring how code, color, and form combine into an interactive object.</p>
+      <div class="project__tags reveal">
+        <span class="tag-pill">Creative Coding</span><span class="tag-pill">Addressable LEDs</span><span class="tag-pill">3D Printing</span><span class="tag-pill">Electronics</span>
+      </div>
+      <p class="project__outcome reveal"><b>Outcome</b>The code drove the ring as expected, after hours of testing and iterating on it.</p>
+    </div>
+  </div>
+
+  <div class="feature feature--video reveal">
+    <iframe src="https://drive.google.com/file/d/1HFEC1B5E_IMEY2egLCUUM4Enpdg62kKt/preview" allow="autoplay" allowfullscreen loading="lazy" title="LED Stadium animating in blue and red"></iframe>
+    <span class="cap">The stadium ring animating in blue &amp; red</span>
+  </div>
+
+  <div class="gal three reveal">
+    <div class="frame zoom"><img src="assets/p28-1.webp" alt="Red 3D-printed stadium structure" loading="lazy" decoding="async" /><span class="cap">3D-printed stadium structure</span></div>
+    <div class="frame doc"><img src="assets/p29-2.webp" alt="Design sketch for the LED stadium" loading="lazy" decoding="async" /><span class="cap">Design sketch for the ring</span></div>
+    <div class="frame zoom"><img src="assets/p29-1.webp" alt="Assembled LED ring with wiring" loading="lazy" decoding="async" /><span class="cap">Addressable LEDs wired and programmed</span></div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 07 — MODULAR SEATING ===== -->
+<section class="project wrap" id="p07">
+  <div class="project__top mono"><span class="project__course">Regenerative Design / Product Design II · ARST 370</span><span class="project__disc hide-sm">Research · Modularity · Prototyping</span></div>
+  <div class="project__head">
+    <div class="reveal"><span class="project__num">07</span></div>
+    <h2 class="project__title reveal">Modular Seating</h2>
+    <p class="project__role mono reveal"><b>Role</b> Creator, individual project</p>
+    <div class="project__sub">
+      <p class="project__desc reveal">A deeper dive into product design through a regenerative lens: designing objects for sitting that solve a real human problem. I began with case studies, material and inspiration boards, and user profiles, then prototyped a modular, flexible seating system, fabricating and stress-testing iterations in cardboard.</p>
+      <div class="project__tags reveal">
+        <span class="tag-pill">Design Research</span><span class="tag-pill">User Profiles</span><span class="tag-pill">Modularity</span><span class="tag-pill">Cardboard Prototyping</span><span class="tag-pill">Line Drawings</span><span class="tag-pill">Renderings</span><span class="tag-pill">Recycled Materials</span><span class="tag-pill">Sustainability</span>
+      </div>
+      <p class="project__outcome reveal"><b>Outcome</b>Carrying more weight meant adding support between the cardboard sheets. Accounting for that load during the initial design phase, rather than reinforcing after testing, is what I would do differently.</p>
+    </div>
+  </div>
+
+  <div class="gal two reveal">
+    <div class="frame doc wide"><img src="assets/p32-1.webp" alt="Case studies board" loading="lazy" decoding="async" /><span class="cap">Case studies</span></div>
+    <div class="frame doc wide"><img src="assets/p32-2.webp" alt="Material board" loading="lazy" decoding="async" /><span class="cap">Material board</span></div>
+    <div class="frame doc wide"><img src="assets/p32-3.webp" alt="Inspiration board" loading="lazy" decoding="async" /><span class="cap">Inspiration</span></div>
+    <div class="frame doc wide"><img src="assets/p32-4.webp" alt="User profile board" loading="lazy" decoding="async" /><span class="cap">User profile</span></div>
+  </div>
+
+  <div class="feature reveal zoom" data-parallax>
+    <img class="pimg" src="assets/p36-1.webp" alt="Testing the modular seating prototype in use" loading="lazy" decoding="async" />
+    <span class="cap">Modular &amp; flexible: the prototype in use</span>
+  </div>
+
+  <div class="gal three reveal">
+    <div class="frame zoom"><img src="assets/p33-2.webp" alt="Folded cardboard seating prototype" loading="lazy" decoding="async" /><span class="cap">Folded prototype</span></div>
+    <div class="frame zoom"><img src="assets/p34-1.webp" alt="Modular cardboard fabrication" loading="lazy" decoding="async" /><span class="cap">Modular fabrication</span></div>
+    <div class="frame video"><iframe src="https://drive.google.com/file/d/1r335ibqyQzepphxZOv7entQl0iyaPR8p/preview" allow="autoplay" allowfullscreen loading="lazy" title="Modular seating iteration and testing video"></iframe><span class="cap">Iteration &amp; testing</span></div>
+  </div>
+
+  <div class="chap chap--lead reveal">
+    <p class="mono subhead accent">Regenerative design portfolio</p>
+    <p class="chap__txt">The seating system was developed as a chair for the beach, where portability, durability, and resistance to water, sand and salt drive every decision. The full arc of that work, from posture research through materiality, follows.</p>
+  </div>
+
+    <div class="chap reveal">
+      <p class="mono subhead">Posture research &amp; bodystorming</p>
+      <p class="chap__txt">Posture studies, chair recline mechanics, bodystorming, and cardboard bending diagrams defined how people actually recline and established the essential design requirements for the chair.</p>
+    </div>
+    <div class="reveal">
+      <div class="jrow">
+        <div class="frame doc zoom" style="--ar:766/535;--g:1.4318"><img src="assets/seat-recline-ref.webp" alt="Reference photography of reclined posture" loading="lazy" decoding="async" /><span class="cap">Recline reference</span></div>
+        <div class="frame doc zoom" style="--ar:763/374;--g:2.0401"><img src="assets/seat-recline-sketch.webp" alt="Line sketch analysing the recline posture" loading="lazy" decoding="async" /><span class="cap">Recline mechanics</span></div>
+        <div class="frame doc zoom" style="--ar:1400/1127;--g:1.2422"><img src="assets/seat-posture-studies.webp" alt="Red posture diagrams and blue figure studies of sitting positions" loading="lazy" decoding="async" /><span class="cap">Posture studies</span></div>
+      </div>
+      <div class="jrow">
+        <div class="frame doc zoom" style="--ar:1400/1234;--g:1.1345"><img src="assets/seat-bodystorming.webp" alt="Six bodystorming silhouettes testing recline angles against chair configurations" loading="lazy" decoding="async" /><span class="cap">Bodystorming six configurations</span></div>
+        <div class="frame doc zoom" style="--ar:1160/571;--g:2.0315"><img src="assets/seat-folding-photo.webp" alt="Hand folding a patterned cardboard sample" loading="lazy" decoding="async" /><span class="cap">Folding the panels by hand</span></div>
+        <div class="frame doc zoom" style="--ar:1400/613;--g:2.2838"><img src="assets/seat-joint-diagrams.webp" alt="Diagrams of the folding profile and the joint positions" loading="lazy" decoding="async" /><span class="cap">Folding profile and joints</span></div>
+      </div>
+    </div>
+
+    <div class="chap reveal">
+      <p class="mono subhead">Prototyping &amp; fabrication</p>
+      <p class="chap__txt">Many prototypes and fabrication methods were explored to develop the joints and handles, allowing for as much user flexibility as possible.</p>
+    </div>
+    <div class="reveal">
+      <div class="jrow">
+        <div class="frame doc zoom" style="--ar:1400/506;--g:2.7668"><img src="assets/seat-prototyping.webp" alt="Eight prototypes of foam rollers, joints, handles and folded panels" loading="lazy" decoding="async" /><span class="cap">Joints, handles, folded panels</span></div>
+      </div>
+    </div>
+
+    <div class="chap reveal">
+      <p class="mono subhead">Line drawings</p>
+      <p class="chap__txt">With components selected for maximal user flexibility and agency, line drawings visualised scale, assessed angular configurations, and studied how the components assemble.</p>
+    </div>
+    <div class="reveal">
+      <div class="jrow">
+        <div class="frame doc zoom" style="--ar:1248/1072;--g:1.1642"><img src="assets/seat-orthographic.webp" alt="Top, front and side orthographic drawings with section A at 1 to 5" loading="lazy" decoding="async" /><span class="cap">Top, front, side and section, 1:5</span></div>
+        <div class="frame doc zoom" style="--ar:1400/1002;--g:1.3972"><img src="assets/seat-axonometric.webp" alt="Exploded axonometric of the panels and joint hardware" loading="lazy" decoding="async" /><span class="cap">Exploded axonometric</span></div>
+      </div>
+    </div>
+
+    <div class="chap reveal">
+      <p class="mono subhead">Testing &amp; renderings</p>
+      <p class="chap__txt">Balance and support tests followed fabrication and assembly, and 3D modelling visualised the final product in its assembled form.</p>
+    </div>
+    <div class="reveal">
+      <div class="jrow">
+        <div class="frame doc zoom" style="--ar:1400/1268;--g:1.1041"><img src="assets/seat-fold-testing.webp" alt="Folding the assembled chair flat in the studio" loading="lazy" decoding="async" /><span class="cap">Fold testing the assembly</span></div>
+        <div class="frame doc zoom" style="--ar:1400/811;--g:1.7263"><img src="assets/seat-support-testing.webp" alt="Two views of a person reclining on the chair to test balance and support" loading="lazy" decoding="async" /><span class="cap">Balance and support testing</span></div>
+        <div class="frame doc zoom" style="--ar:1379/763;--g:1.8073"><img src="assets/seat-render-form.webp" alt="Rendering of the folded chair with a wood surface" loading="lazy" decoding="async" /><span class="cap">The assembled form</span></div>
+      </div>
+    </div>
+
+    <div class="chap reveal">
+      <p class="mono subhead">Materiality for the beach</p>
+      <p class="chap__txt">Materiality studies pushed the prototype toward durability, lightweight portability, and recycled construction without compromising comfort. Both aluminiums were sturdy but heavy and heat absorbing, and treated wood was natural but heavy with a limited lifetime. Recycled 600D polyester came out on top: durable, water resistant, lightweight, and machine washable.</p>
+    </div>
+    <div class="reveal">
+      <div class="jrow">
+        <div class="frame doc zoom" style="--ar:943/554;--g:1.7022"><img src="assets/seat-mat-dark-aluminum.webp" alt="Render of the chair in dark aluminium" loading="lazy" decoding="async" /><span class="cap">Dark aluminium</span></div>
+        <div class="frame doc zoom" style="--ar:940/554;--g:1.6968"><img src="assets/seat-mat-light-aluminum.webp" alt="Render of the chair in light aluminium" loading="lazy" decoding="async" /><span class="cap">Light aluminium</span></div>
+        <div class="frame doc zoom" style="--ar:943/548;--g:1.7208"><img src="assets/seat-mat-wood.webp" alt="Render of the chair in treated teak or pine" loading="lazy" decoding="async" /><span class="cap">Treated wood, teak or pine</span></div>
+        <div class="frame doc zoom" style="--ar:915/585;--g:1.5641"><img src="assets/seat-mat-polyester.webp" alt="Render of the chair in recycled 600D polyester" loading="lazy" decoding="async" /><span class="cap">Recycled 600D polyester, selected</span></div>
+      </div>
+    </div>
+
+    <div class="chap reveal">
+      <p class="mono subhead">Portability &amp; multifunctionality</p>
+      <p class="chap__txt">Carryability would be essential to bring this to market: handles, a collapsible design, and the ability to carry other beach gear. The durable, flexible polyester also lets the panels act as compartments for drinks, food, or other objects. The composite renderings close the section, placing the chair in the hands of the people it is for.</p>
+    </div>
+    <div class="reveal">
+      <div class="jrow">
+        <div class="frame doc zoom" style="--ar:870/1165;--g:0.7468"><img src="assets/seat-carry-strap.webp" alt="Carrying the folded chair on a back strap" loading="lazy" decoding="async" /><span class="cap">Back strap for travel</span></div>
+        <div class="frame doc zoom" style="--ar:921/1293;--g:0.7123"><img src="assets/seat-carry-beach.webp" alt="Carrying the folded chair down a beach" loading="lazy" decoding="async" /><span class="cap">Lightweight to carry</span></div>
+        <div class="frame doc zoom" style="--ar:1286/1011;--g:1.2720"><img src="assets/seat-carry-cooler.webp" alt="Two people carrying a beach cooler on the folded chair" loading="lazy" decoding="async" /><span class="cap">Carries a cooler</span></div>
+        <div class="frame doc zoom" style="--ar:1400/934;--g:1.4989"><img src="assets/seat-storage-panels.webp" alt="Using the chair on a beach with a drink held in the panel" loading="lazy" decoding="async" /><span class="cap">Panels take a cup holder</span></div>
+        <div class="frame doc zoom" style="--ar:1396/958;--g:1.4572"><img src="assets/seat-render-beach.webp" alt="Rendering of two people using the chair on a beach" loading="lazy" decoding="async" /><span class="cap">Rendered in its intended environment</span></div>
+      </div>
+    </div>
+</section>
+
+<!-- ===== PROJECT 08 — FOUND OBJECTS ===== -->
+<section class="project wrap" id="p08">
+  <div class="project__top mono"><span class="project__course">Graphic Design · IDEA 243</span><span class="project__disc hide-sm">Type · Image · Motion</span></div>
+  <div class="project__head">
+    <div class="reveal"><span class="project__num">08</span></div>
+    <h2 class="project__title reveal">Type in Motion</h2>
+    <p class="project__role mono reveal"><b>Role</b> Creator, individual studio work</p>
+    <div class="project__sub">
+      <p class="project__desc reveal">Type, image, and movement. A run of graphic design explorations including a hand-built “Found Objects” typeface drawn from everyday forms, op-art compositions in stark black and white, and photographic collage. Where my engineering work is precise, this is where I get to play.</p>
+      <div class="project__tags reveal">
+        <span class="tag-pill">Typeface Design</span><span class="tag-pill">Op Art</span><span class="tag-pill">Kinetic Composition</span><span class="tag-pill">Collage</span><span class="tag-pill">Composition</span><span class="tag-pill">InDesign</span>
+      </div>
+      <p class="project__outcome reveal"><b>Outcome</b>The project taught me how everyday forms can be pulled into a creative process and become the material for a design.</p>
+    </div>
+  </div>
+
+  <div class="gal three reveal">
+    <div class="frame doc tall"><img src="assets/p39-2.webp" alt="Hand-drawn Found Objects typeface alphabet" loading="lazy" decoding="async" /><span class="cap">“Found Objects” typeface</span></div>
+    <div class="frame doc"><img src="assets/p38-2.webp" alt="Black and white op-art composition" loading="lazy" decoding="async" /><span class="cap">Op-art composition</span></div>
+    <div class="frame doc"><img src="assets/p39-1.webp" alt="Photographic collage grid" loading="lazy" decoding="async" /><span class="cap">Photographic collage</span></div>
+  </div>
+  <div class="gal two compact reveal">
+    <div class="frame zoom tall"><img src="assets/p41-1.webp" alt="Colorful abstract graphic composition of a runner over a patterned field" loading="lazy" decoding="async" /><span class="cap">Color &amp; cut-out study</span></div>
+    <div class="frame zoom tall"><img src="assets/p41-2.webp" alt="Colorful abstract graphic composition of a runner over wave forms" loading="lazy" decoding="async" /><span class="cap">Color &amp; cut-out study</span></div>
+  </div>
+</section>
+
+<!-- ===== CAPABILITIES ===== -->
+<section class="caps" id="capabilities">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Capabilities</h2>
+      <span class="idx mono">What I bring to a team</span>
+    </div>
+    <div class="caps__grid">
+      <div class="caps__list reveal">
+        <div class="caps__item"><span class="k">01</span><div><h3>Product Design</h3><p>Research → concept → CAD → fabricated object. Form, function, and material brought together.</p></div></div>
+        <div class="caps__item"><span class="k">02</span><div><h3>Interactive &amp; Web</h3><p>Immersive, 3D-driven websites and digital experiences, designed and coded by hand.</p></div></div>
+        <div class="caps__item"><span class="k">03</span><div><h3>Mechanical Design</h3><p>Mechanisms, structures, and physics-driven builds that actually work.</p></div></div>
+        <div class="caps__item"><span class="k">04</span><div><h3>Digital Fabrication</h3><p>CNC routing, 3D printing, laser cutting, and electronics, from file to finished part.</p></div></div>
+        <div class="caps__item"><span class="k">05</span><div><h3>Graphic Design &amp; Brand</h3><p>Type, image, and system: composition with a point of view, scaled into identities.</p></div></div>
+        <div class="caps__item"><span class="k">06</span><div><h3>Marketing &amp; Storytelling</h3><p>Positioning a product and the idea behind it, then crafting the story that markets it to the people it’s for.</p></div></div>
+        <div class="caps__item"><span class="k">07</span><div><h3>AI in Design</h3><p>Using emerging AI tools to research, prototype, and sharpen how products and ideas reach an audience.</p></div></div>
+      </div>
+      <div class="caps__aside reveal">
+        <h4>Tools &amp; methods</h4>
+        <div class="caps__tools">
+          <span class="tag-pill">Rhino 3D</span><span class="tag-pill">SolidWorks</span><span class="tag-pill">Three.js / WebGL</span><span class="tag-pill">Photoshop</span><span class="tag-pill">Illustrator</span><span class="tag-pill">InDesign</span><span class="tag-pill">Creative Coding</span><span class="tag-pill">CNC Routing</span><span class="tag-pill">3D Printing</span><span class="tag-pill">Laser Cutting</span><span class="tag-pill">Soldering &amp; Electronics</span><span class="tag-pill">Plastilina Modeling</span><span class="tag-pill">Mass Manufacturing</span><span class="tag-pill">Drawing</span><span class="tag-pill">Moodboarding</span><span class="tag-pill">User Research</span><span class="tag-pill">Brand &amp; Marketing</span><span class="tag-pill">Storytelling</span><span class="tag-pill">AI Tools</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION ===== -->
+<section class="edu wrap" id="about">
+  <div class="section-head reveal">
+    <h2>Education</h2>
+    <span class="idx mono">The Wesleyan experience</span>
+  </div>
+  <div class="edu__grid">
+    <div class="edu__head reveal">
+      <h3>Wesleyan University</h3>
+      <p>College of Design &amp; Engineering Studies. Dual major in Design &amp; Engineering Studies and Art Studio. Class of 2027.</p>
+      <p class="edu__note">Four years studying the practice of design across digital and analog projects, culminating in a senior capstone thesis.</p>
+    </div>
+    <div class="courses reveal">
+      <div class="course"><span class="code">IDEA 160</span><span class="name">Product Design I</span></div>
+      <div class="course"><span class="code">IDEA 170</span><span class="name">Intro to Mechanical Design &amp; Engineering</span></div>
+      <div class="course"><span class="code">ARST 131</span><span class="name">Drawing I</span></div>
+      <div class="course"><span class="code">IDEA 292</span><span class="name">Interdisciplinary Project Lab</span></div>
+      <div class="course"><span class="code">ARST 253</span><span class="name">Digital Photography</span></div>
+      <div class="course"><span class="code">IDEA 243</span><span class="name">Introduction to Graphic Design</span></div>
+      <div class="course"><span class="code">ARST 370</span><span class="name">Regenerative Design / Product Design II</span></div>
+      <div class="course"><span class="code">IDEA 185</span><span class="name">Creative Coding</span></div>
+      <div class="course"><span class="code">IDEA 211</span><span class="name">Structures: Materials &amp; Design</span></div>
+      <div class="course"><span class="code">IDEA 213</span><span class="name">Mass Manufacturing</span></div>
+      <div class="course"><span class="code">THESIS</span><span class="name">Senior Capstone Project</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT / FOOTER ===== -->
+<footer class="contact wrap" id="contact">
+  <h2 class="contact__big reveal">Let’s build<br><span class="stroke">something.</span></h2>
+  <div class="contact__row">
+    <div class="contact__links reveal">
+      <a href="mailto:zrosen01@wesleyan.edu"><span class="ar">↗</span>zrosen01@wesleyan.edu</a>
+      <a href="mailto:zrosen2004@gmail.com"><span class="ar">↗</span>zrosen2004@gmail.com</a>
+    </div>
+  </div>
+  <div class="foot mono">
+    <span>© 2026 Zachary Rosen</span>
+    <span>Designer · Maker · Engineer</span>
+    <span>Wesleyan University ’27</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+<script type="module">
+  /* The hero scene is decoration with a 1.3 MB dependency: let the page paint
+     and settle first, then bring it in. */
+  var start = function () { import('./scenes.js'); };
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 });
+  else window.addEventListener('load', function () { setTimeout(start, 200); });
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
+</body>
+</html>

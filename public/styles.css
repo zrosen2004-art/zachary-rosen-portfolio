@@ -207,14 +207,54 @@ section { position: relative; }
 
 /* =====================  WORK INDEX  ===================== */
 .index { padding-bottom: clamp(20px,4vh,40px); }
-.index__row { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 20px; padding: clamp(18px,2.4vw,30px) 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: padding 0.4s var(--ease), color 0.4s var(--ease); position: relative; }
+.index__row { display: grid; grid-template-columns: 64px 96px 1fr auto; align-items: center; gap: 20px; padding: clamp(18px,2.4vw,30px) 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: padding 0.4s var(--ease), color 0.4s var(--ease); position: relative; }
 .index__row:hover { padding-left: 22px; }
 .index__row .n { font-family: var(--font-mono); color: var(--text-3); font-size: 0.8rem; }
 .index__row .t { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.02em; transition: color 0.35s var(--ease); }
 .index__row .meta { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); text-align: right; }
 .index__row:hover .t { color: var(--accent); }
 .index__row .arrow { position: absolute; right: 0; opacity: 0; transform: translateX(-12px); transition: 0.4s var(--ease); }
-@media (max-width: 720px){ .index__row { grid-template-columns: 40px 1fr; } .index__row .meta { display: none; } }
+@media (max-width: 720px){
+  .index__row { grid-template-columns: 40px 64px 1fr; }
+  .index__row .meta { display: none; }
+}
+
+
+/* index thumbnail: the mark that morphs into the project page's lead image */
+.index__thumb { display: block; aspect-ratio: 4/3; overflow: hidden; background: var(--bg-2); border-radius: 2px; }
+.index__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.index__row:hover .index__thumb img { transform: scale(1.06); }
+
+/* a project on its own page: no divider above it, and room for the fixed nav */
+.project--page { border-top: 0; padding-block: clamp(88px, 13vh, 132px) clamp(50px, 8vh, 90px); }
+
+/* simple page title for /about */
+.page-head { padding-block: clamp(96px, 14vh, 150px) 0; }
+.page-head__title {
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em;
+  font-size: clamp(46px, 9vw, 128px); line-height: 0.9; text-transform: uppercase; margin: 0;
+}
+
+/* previous / next between projects */
+.pager {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  border-top: 1px solid var(--line); padding-block: clamp(26px, 4vh, 44px);
+}
+.pager__link {
+  display: flex; flex-direction: column; gap: 6px;
+  font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em;
+  font-size: clamp(20px, 2.6vw, 34px); line-height: 1.05;
+  transition: color 0.3s var(--ease);
+}
+.pager__link span { color: var(--text-3); }
+.pager__link:hover { color: var(--accent); }
+.pager__link--next { text-align: right; align-items: flex-end; }
+
+/* Cross-document view transitions: the thumbnail you click becomes the lead
+   image of the page you land on. Browsers without support just navigate. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.32s; }
 
 /* =====================  PROJECT  ===================== */
 .project { padding-block: clamp(70px,12vh,170px); border-top: 1px solid var(--line); }

@@ -4,6 +4,22 @@
    ========================================================================= */
 (function () {
   'use strict';
+
+  /* Links to the old single-page anchors are already out in the world.
+     Each project now has its own URL, so send them there instead of
+     dropping people on a home page that no longer has that section. */
+  var LEGACY = {
+    p01: 'salt-brick-tool', p02: 'ladder-climber', p03: 'observational-drawing',
+    p04: 'empire-shade', p05: 'lithophane-lamp', p06: 'led-stadium',
+    p07: 'modular-seating', p08: 'type-in-motion'
+  };
+  if (/^\/(index\.html)?$/.test(location.pathname)) {
+    var legacyMatch = location.hash.match(/^#(p0[1-8])$/);
+    if (legacyMatch && LEGACY[legacyMatch[1]]) {
+      location.replace('/work/' + LEGACY[legacyMatch[1]]);
+      return;
+    }
+  }
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function motionOff() {
     return reduceMotion || document.documentElement.getAttribute('data-motion') === 'off';
