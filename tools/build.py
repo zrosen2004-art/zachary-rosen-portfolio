@@ -55,6 +55,12 @@ PROJECTS = [
     ('p12', 'long-span-roof',      'Long Span Roof System',
      'A long span roof designed from four built precedents and prototyped as a working scale model with masts, ribs, cables and netting.',
      'assets/roof-final.webp'),
+    ('p13', 'architectural-observation', 'Architectural Observation',
+     'Measuring, drawing and analysing a real site in analog and digital studies: the observation discipline the rest of the course was built on.',
+     'assets/pd-siteplan.webp'),
+    ('p14', 'form-studies',          'Form Studies',
+     'Rectilinear, curvilinear and compound forms, planar construction driven by a verb, and the eleven elemental curves in copper wire.',
+     'assets/pd-droop.webp'),
 ]
 
 # ---------------------------------------------------------------- source parts
@@ -187,7 +193,7 @@ def work_index():
     return '''<section class="wrap" id="work">
   <div class="section-head reveal">
     <h2>Selected Work</h2>
-    <span class="idx mono">12 Projects &middot; 2022 to 2027</span>
+    <span class="idx mono">14 Projects &middot; 2022 to 2027</span>
   </div>
 
   <div class="index" id="indexList">
@@ -287,6 +293,19 @@ PROCESS = {
   ('First prototype', 'Moved the weight to the back of the wire holding the gear to line up with the planned hop.'),
   ('Second prototype', 'A 3D-printed cylinder added as a spindle for the weight, which cut the time the safety pin took to reach the balloon.'),
   ('Final build and measure', 'Graphite on the gear and catch to cut friction, an interlocking frame that could take the load, then energy calculations against the measured hop.'),
+ ],
+ 'p13': [
+  ('Observe the site', 'Architectural observation and sketching, before any design decisions.'),
+  ('Measure and dimension', 'The site plan drawn accurately, every dimension recorded.'),
+  ('Work analog and digital', 'The same site studied both by hand and on screen, each catching what the other missed.'),
+  ('Translate into strategy', 'The analysis turned into approaches that carried into later projects.'),
+ ],
+ 'p14': [
+  ('Rectilinear forms', 'Dominant, subdominant and subordinate elements worked out on the simplest geometry first.'),
+  ('Curvilinear forms', 'The same hierarchy applied once the geometry stops being straight.'),
+  ('Compound forms', 'Both combined, through plastilina, orthographic drawing and photographic collage.'),
+  ('Planar construction', 'A verb, "droop", chosen as the design statement, then driven from concept sketch through 2D and 3D paper models to a final object.'),
+  ('Lines in space', 'Eleven elemental curves identified and built in copper wire, to examine how an object interacts with its environment and to read positive against negative space.'),
  ],
  'p12': [
   ('Study four precedents', 'The Zarzuela Hippodrome, the Hamburg Historical Museum, the Pavilion of the Future in Seville, and the Munich 1972 Olympic Stadium, each solving a long span differently.'),
