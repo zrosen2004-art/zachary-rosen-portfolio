@@ -226,12 +226,17 @@ section { position: relative; }
 .index__row:hover { padding-left: 22px; }
 .index__row .n { font-family: var(--font-mono); color: var(--text-3); font-size: 0.8rem; }
 .index__row .t { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.02em; transition: color 0.35s var(--ease); }
-.index__row .meta { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); text-align: right; }
+.index__row .meta { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); text-align: right; }
 .index__row:hover .t { color: var(--accent); }
 .index__row .arrow { position: absolute; right: 0; opacity: 0; transform: translateX(-12px); transition: 0.4s var(--ease); }
 @media (max-width: 720px){
-  .index__row { grid-template-columns: 40px 64px 1fr; }
-  .index__row .meta { display: none; }
+  .index__row { grid-template-columns: 40px 64px 1fr; align-items: start; }
+  /* the course used to vanish here, which is the one thing you cannot get
+     back on a phone: put it under the title instead of dropping it */
+  .index__row .meta { grid-column: 3; text-align: left; font-size: 0.68rem; color: var(--text-2); margin-top: 6px; }
+  /* let the number and thumbnail span both rows, so the course sits tight
+     under its title rather than being pushed down by the thumbnail's height */
+  .index__row .n, .index__row .index__thumb { grid-row: 1 / span 2; align-self: center; }
 }
 
 
@@ -299,8 +304,19 @@ section { position: relative; }
   background: rgba(10,14,29,0.74); backdrop-filter: blur(8px);
   border: 1px solid var(--line); border-radius: 100px; padding: 7px 14px;
 }
-.project__top .project__course { color: var(--text); }
-.project__top .project__disc { color: var(--text-2); }
+/* The course is the thing someone is actually trying to read as they scroll,
+   so it is larger, heavier and more opaque than the discipline beside it, and
+   an amber dot gives the eye something to catch when it rides over imagery. */
+.project__top .project__course {
+  color: var(--text); font-weight: 700; font-size: 0.86rem; letter-spacing: 0.1em;
+  background: rgba(10,14,29,0.92); border-color: var(--line-strong);
+  padding: 9px 17px 9px 15px;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.project__top .project__course::before {
+  content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+}
+.project__top .project__disc { color: var(--text-2); font-size: 0.72rem; }
 @media (max-width: 720px){ .project__top { top: 58px; } .project__top .project__disc { display: none; } }
 .project__num { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 9vw, 150px); line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px var(--line-strong); }
 .project__title { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 8.5vw, 132px); line-height: 0.88; letter-spacing: -0.035em; }
