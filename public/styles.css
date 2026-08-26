@@ -413,9 +413,11 @@ section { position: relative; }
   .gal.two, .gal.three, .gal.l-r, .gal.r-l { grid-template-columns: 1fr 1fr; }
 }
 /* boards and drawings carry text: on a phone give them the full column
-   rather than splitting an already dense sheet in half */
+   rather than splitting an already dense sheet in half. Clips get the same
+   treatment: at half a phone's width the caption covers the mechanism it
+   is describing. */
 @media (max-width: 620px){
-  .gal:has(.frame.doc) { grid-template-columns: 1fr; }
+  .gal:has(.frame.doc), .gal:has(.frame.clip) { grid-template-columns: 1fr; }
 }
 
 /* =====================  CAPABILITIES  ===================== */
