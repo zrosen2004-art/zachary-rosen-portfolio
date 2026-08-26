@@ -55,8 +55,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---- Utility type ---- */
 .mono {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .accent { color: var(--accent); }
@@ -114,20 +114,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero__meta { color: var(--text-2); margin: 0; }
 
 .hero__title {
-  font-family: var(--font-display); font-weight: 700; line-height: 0.84;
-  letter-spacing: -0.035em; font-size: clamp(52px, 11.5vw, 188px);
-  margin: 0; text-transform: uppercase; text-shadow: 0 10px 60px rgba(6,9,19,0.55);
+  font-family: var(--font-display); font-weight: 700; line-height: 0.86;
+  letter-spacing: -0.03em; font-size: clamp(50px, 10.6vw, 168px);
+  margin: 0; text-transform: uppercase;
 }
 .hero__title .line { display: block; overflow: hidden; }
 .hero__title .line > span { display: block; transform: translateY(110%); will-change: transform; }
 .hero.ready .hero__title .line > span { transform: translateY(0); transition: transform 1s var(--ease); }
 .hero.ready .hero__title .line:nth-child(1) > span { transition-delay: 0.08s; }
 .hero.ready .hero__title .line:nth-child(2) > span { transition-delay: 0.2s; }
-.hero__title .stroke { -webkit-text-fill-color: transparent; -webkit-text-stroke: 2.6px var(--text); paint-order: stroke fill; text-shadow: none; }
 
 .hero__lede {
   font-size: clamp(19px, 2.1vw, 30px); line-height: 1.28; max-width: 30ch;
-  font-weight: 500; margin: 0; text-shadow: 0 2px 24px rgba(6,9,19,0.6);
+  font-weight: 500; margin: 0;
 }
 
 /* calls to action */
@@ -272,7 +271,7 @@ section { position: relative; }
 /* step-by-step process, the one place numbering is genuinely a sequence */
 .process { padding-block: clamp(26px, 4vh, 44px) clamp(20px, 3vh, 34px); }
 .process__title { color: var(--accent); margin-bottom: clamp(16px, 2.5vh, 24px); }
-.process__list { list-style: none; counter-reset: step; display: grid; gap: 2px; max-width: 78ch; }
+.process__list { list-style: none; counter-reset: step; display: grid; gap: 2px; max-width: 74ch; }
 .process__list li {
   counter-increment: step; display: grid; grid-template-columns: 46px 1fr; gap: 4px 18px;
   padding: 16px 0; border-top: 1px solid var(--line);
@@ -286,7 +285,7 @@ section { position: relative; }
   font-family: var(--font-display); font-weight: 600; font-size: clamp(17px, 1.5vw, 21px);
   letter-spacing: -0.01em;
 }
-.process__list p { grid-column: 2; color: var(--text-2); font-size: clamp(15px, 1.25vw, 17px); line-height: 1.5; margin-top: 2px; }
+.process__list p { grid-column: 2; color: var(--text-2); font-size: clamp(15px, 1.25vw, 17px); line-height: 1.55; margin-top: 3px; max-width: 66ch; }
 @media (max-width: 620px){ .process__list li { grid-template-columns: 34px 1fr; } }
 
 /* =====================  PROJECT  ===================== */
@@ -380,7 +379,7 @@ section { position: relative; }
 /* chapter header: label left, description right, on one band */
 .chap { display: grid; grid-template-columns: minmax(150px, 0.8fr) 3fr; gap: clamp(16px, 3vw, 56px); align-items: baseline; margin: clamp(34px,5vh,58px) 0 14px; }
 .chap .subhead { color: var(--accent); margin: 0; }
-.chap__txt { color: var(--text-2); font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; max-width: 78ch; }
+.chap__txt { color: var(--text-2); font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; max-width: 68ch; }
 .chap--lead .chap__txt { color: var(--text); }
 @media (max-width: 760px){ .chap { grid-template-columns: 1fr; gap: 8px; } }
 
