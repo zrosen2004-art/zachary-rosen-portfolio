@@ -284,25 +284,6 @@ section { position: relative; }
 .nav__home:hover { color: var(--accent); }
 @media (max-width: 520px){ .nav__home { font-size: 0.9rem; } }
 
-/* step-by-step process, the one place numbering is genuinely a sequence */
-.process { padding-block: clamp(26px, 4vh, 44px) clamp(20px, 3vh, 34px); }
-.process__title { color: var(--accent); margin-bottom: clamp(16px, 2.5vh, 24px); }
-.process__list { list-style: none; counter-reset: step; display: grid; gap: 2px; max-width: 74ch; }
-.process__list li {
-  counter-increment: step; display: grid; grid-template-columns: 46px 1fr; gap: 4px 18px;
-  padding: 16px 0; border-top: 1px solid var(--line);
-}
-.process__list li::before {
-  content: counter(step, decimal-leading-zero);
-  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em;
-  color: var(--text-3); padding-top: 5px;
-}
-.process__list h3 {
-  font-family: var(--font-display); font-weight: 600; font-size: clamp(17px, 1.5vw, 21px);
-  letter-spacing: -0.01em;
-}
-.process__list p { grid-column: 2; color: var(--text-2); font-size: clamp(15px, 1.25vw, 17px); line-height: 1.55; margin-top: 3px; max-width: 66ch; }
-@media (max-width: 620px){ .process__list li { grid-template-columns: 34px 1fr; } }
 
 /* =====================  PROJECT  ===================== */
 .project { padding-block: clamp(70px,12vh,170px); border-top: 1px solid var(--line); }

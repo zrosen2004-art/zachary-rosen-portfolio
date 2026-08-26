@@ -224,103 +224,6 @@ def project_nav(i):
     return '<nav class="pager wrap" aria-label="More projects">\n  %s\n</nav>' % '\n  '.join(a)
 
 
-# ------------------------------------------------------------------- process
-# Assembled from the descriptions and image captions already on each project,
-# not invented. Each step should be checkable against the copy beside it.
-PROCESS = {
- 'p01': [
-  ('Observe and measure the site', 'Architectural observation and sketching first, then the site plan drawn accurately with every dimension recorded, in analog and digital studies.'),
-  ('Build a vocabulary of form', 'Rectilinear, curvilinear and compound forms in plastilina, orthographic drawing and collage, working out dominant, subdominant and subordinate elements.'),
-  ('Let a verb drive a form', 'Planar construction: \u201cdroop\u201d chosen as the design statement, then driven from concept sketch through 2D and 3D paper models to a final object.'),
-  ('Work lines in space', 'The eleven elemental curves identified and built in copper wire, to examine how an object meets its environment and to read positive against negative space.'),
-  ('Study the material', 'Carved studies in curved and rectilinear form, working out what the salt would and would not allow.'),
-  ('Build the inspiration board', 'Moodboards collected into a single board that set the direction for the tool.'),
-  ('Model in Rhino, shape in plastilina', 'Digital exploration of the tools that could do the job, alongside hand-formed studies of the tool body judged in the hand rather than on screen.'),
-  ('Translate to digital fabrication', 'The hand-formed studies redrawn as precise models and exploded axonometric views in Rhino and Illustrator.'),
- ],
- 'p02': [
-  ('Prototype simply', 'First builds to find out how a machine could hold onto a rung at all.'),
-  ('Sketch the mechanism', 'Engineering sketches and design iterations, worked through as a team.'),
-  ('Find the joint-based mechanism', 'A joint that could grip, pull, and carry the weight of the build up a rung.'),
-  ('Laser cut and assemble', 'The chosen mechanism cut and built into a working assembly.'),
-  ('Test on the ladder', 'Run against the rungs until it climbed under its own power.'),
- ],
- 'p03': [
-  ('Soft pastel, live figure', 'Studies from live models: figure in coral and green, seated figures, raised arms, reclining forms.'),
-  ('Push toward abstraction', 'The same observation taken further from the literal, on kraft and black grounds.'),
-  ('Charcoal, tonal observation', 'Portrait study and a pear still life, working in light and mass rather than colour.'),
-  ('Self-portrait', 'A full-length study closing the term, drawing on Picasso and Matisse.'),
- ],
- 'p04': [
-  ('Dissect a 20th-century lamp', 'A team teardown to understand how a shade limits a bulb and diffuses it into an intentional light source.'),
-  ('Sketch every component', 'Each piece drawn to map where it sat and why it was there.'),
-  ('Draw the folding template', 'The Art Deco silhouette unified into one cut-and-fold pattern in Illustrator.'),
-  ('Cut and score', 'A simpler, more cohesive take on the previous design.'),
-  ('Bend the folds', 'Folding to give the form its depth and character.'),
-  ('Mount and test the light', 'The shade mounted against a bulb and judged on how the light actually read.'),
- ],
- 'p05': [
-  ('Model in SolidWorks', 'The trophy-like shade and the circuit-board traces drawn together in one model.'),
-  ('CNC-rout the base', 'Pocket and traces cut into the base.'),
-  ('Solder the electronics', 'Wiring, LEDs, resistors and a dimmer installed into the routed pocket.'),
-  ('3D-print the shade', 'The translucent lithophane printed so the image lives in the wall thickness.'),
-  ('Assemble and light it', 'Everything brought together into a working lamp.'),
- ],
- 'p06': [
-  ('Sketch the ring', 'The stadium bowl worked out on paper first.'),
-  ('3D-print the structure', 'The ring printed as the body the lights sit in.'),
-  ('Wire the addressable LEDs', 'Each LED wired so it can be driven individually.'),
-  ('Program the animation', 'Code written to move light around the bowl.'),
-  ('Test and iterate', 'Hours of testing before the ring ran the way the code intended.'),
- ],
- 'p07': [
-  ('Posture research and bodystorming', 'Posture studies, recline mechanics and cardboard bending diagrams to define how people actually recline.'),
-  ('Prototyping and fabrication', 'Many prototypes to develop the joints and handles for maximum user flexibility.'),
-  ('Line drawings', 'Scale, angular configurations and component assembly drawn out.'),
-  ('Testing and renderings', 'Balance and support tests, then 3D modelling of the assembled form.'),
-  ('Materiality for the beach', 'Material studies judged on durability, weight, and resistance to water, sand and salt.'),
-  ('Portability and multifunctionality', 'Carryability, and panels that double as compartments.'),
- ],
- 'p08': [
-  ('Draw the typeface', 'A hand-built alphabet, "Found Objects", drawn from everyday forms.'),
-  ('Op-art compositions', 'Stark black and white studies in optical movement.'),
-  ('Photographic collage', 'Found imagery cut and recomposed into a grid.'),
-  ('Colour and cut-out studies', 'Figures in motion set against patterned and wave-formed fields.'),
- ],
- 'p09': [
-  ('Set the objective', 'A hopper that gets its height from elastic energy stored in the legs rather than from added mass.'),
-  ('Sketch the timer', 'Two directions: an inverse clock-like escapement, and wheel stoppers adding friction to the unwinding motion.'),
-  ('Sketch the hopper', 'The frame and launching platform worked out on paper.'),
-  ('Prototype in Rhino', 'Digital models used to push the design toward lighter, more aerodynamic, more elastic.'),
-  ('Cut and build', 'The frame laser cut and assembled into the finished clawed hopper.'),
- ],
- 'p12': [
-  ('Study four precedents', 'The Zarzuela Hippodrome, the Hamburg Historical Museum, the Pavilion of the Future in Seville, and the Munich 1972 Olympic Stadium, each solving a long span differently.'),
-  ('Sketch and analyse', 'Initial designs drawn out with the structural analysis alongside, pulling from all four precedents.'),
-  ('Render and model', 'Renderings and 3D models to see what the design would look like and what could actually be assembled.'),
-  ('Prototype', 'Fabrication and assembly, with trial and error deciding the number of ribbed roofs, the connectors, and whether cables and netting earned their place.'),
-  ('Revise and finalise', 'The final assembly: two masts, spectator seating, five ribbed roofs, a ground plane, roof connectors and netting.'),
- ],
- 'p11': [
-  ('Study the architect', 'Oscar Niemeyer, and the language running through the rest of his portfolio.'),
-  ('Trace the construction', 'Ground broken 12 September 1958: sixteen reinforced-concrete ribs, stained glass by Marianne Peretti between them.'),
-  ('Analyse the structure', 'A 60 metre tension ring at the base and a compression ring at the crown holding a hyperboloid of revolution.'),
-  ('Draw it out', 'Annotated sketches setting height, diameter and capacity against the load paths.'),
-  ('Account for the environment', 'Tropical sun and heavy rain driving weathering and waterproofing, plus wind and seismic loads.'),
-  ('Build a scaled prototype', 'Sixteen columns tied by two rings, glazed between, to show the rings working against the columns.'),
- ],
-}
-
-def process_block(pid):
-    steps = PROCESS.get(pid)
-    if not steps:
-        return ''
-    items = '\n'.join(
-        '    <li><h3>%s</h3><p>%s</p></li>' % (t, d) for t, d in steps)
-    return ('<section class="process wrap reveal" aria-label="Process">\n'
-            '  <h2 class="process__title mono">Process &middot; step by step</h2>\n'
-            '  <ol class="process__list">\n%s\n  </ol>\n</section>' % items)
-
 # ---------------------------------------------------------------- build
 
 def main():
@@ -352,9 +255,6 @@ def main():
                       '<span class="project__num">%02d</span>' % (i + 1), body, count=1)
         # the lead image morphs from the index thumbnail
         body = body.replace('src="/%s"' % thumb, 'src="/%s" style="view-transition-name:proj-%s"' % (thumb, slug), 1)
-        # the step list sits after the header, as a roadmap for the media below
-        head_end = body.index('</div>\n\n', body.index('class="project__head"'))
-        body = body[:head_end+8] + '\n' + process_block(pid) + '\n' + body[head_end+8:]
         page = (head(f'{title} &middot; Zachary Rosen', desc, f'{SITE}/work/{slug}', og=(thumb, None, None, ''))
                 + body + '\n\n' + project_nav(i) + '\n\n'
                 + rootify(parts['contact'])
