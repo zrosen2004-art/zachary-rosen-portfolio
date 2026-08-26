@@ -12,7 +12,7 @@
     p01: 'foundations-of-form', p02: 'ladder-climber', p03: 'observational-drawing',
     p04: 'empire-shade', p05: 'lithophane-lamp', p06: 'led-stadium',
     p07: 'modular-seating', p08: 'type-in-motion', p09: 'clawed-hopper',
-    p10: 'hopper-mechanism', p11: 'brasilia-cathedral', p12: 'long-span-roof',
+    p11: 'brasilia-cathedral', p12: 'long-span-roof',
     /* the three IDEA 160 sections are one project now, so all three land there */
     p13: 'foundations-of-form', p14: 'foundations-of-form'
   };

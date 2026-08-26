@@ -61,6 +61,11 @@
       "source": "/work/wright-precedent",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/work/hopper-mechanism",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
