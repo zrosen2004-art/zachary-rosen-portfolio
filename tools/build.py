@@ -67,7 +67,7 @@ def read_source():
             sys.exit('build: could not find ' + pattern[:40])
         return m.group(0)
     parts = {
-        'hero':    block(r'<header class="hero wrap" id="top">.*?</header>'),
+        'hero':    block(r'<header class="hero" id="top">.*?</header>'),
         'intro':   block(r'<section class="intro wrap" id="about-intro">.*?</section>'),
         'caps':    block(r'<section class="caps" id="capabilities">.*?\n</section>'),
         'edu':     block(r'<section class="edu wrap" id="about">.*?\n</section>'),

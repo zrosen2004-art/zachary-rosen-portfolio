@@ -92,10 +92,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    The 3D scene is the argument; the furniture around it stays quiet.
    Order is: who and where, name, what I do, what to do next.
    ================================================================= */
+/* The header is full-bleed so the scene reaches both edges of the screen;
+   the reading column lives on .hero__inner. When the two were the same
+   element the canvas stopped at 1560px and the city rendered as a panel
+   with hard vertical borders on a wide display. */
 .hero {
-  position: relative; min-height: 86svh; display: flex; flex-direction: column;
-  justify-content: center; gap: clamp(14px, 2vh, 26px);
+  position: relative; min-height: 86svh; display: grid; align-content: center;
   padding-block: clamp(96px, 14vh, 150px) clamp(24px, 5vh, 56px); overflow: clip;
+}
+/* width:100% matters: .wrap carries margin:0 auto, and an auto margin on a
+   grid item cancels the default stretch, so without it this column collapses
+   to the width of the name and stops lining up with the sections below. */
+.hero__inner {
+  position: relative; z-index: 1; width: 100%;
+  display: flex; flex-direction: column; gap: clamp(14px, 2vh, 26px);
 }
 .hero__scene {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
@@ -109,7 +119,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     rgba(10,14,29,0.55) 0%, rgba(10,14,29,0.12) 30%,
     rgba(10,14,29,0.10) 55%, rgba(10,14,29,0.66) 84%, rgba(10,14,29,0.94) 100%);
 }
-.hero > *:not(.hero__scene) { position: relative; z-index: 1; }
 
 .hero__meta { color: var(--text-2); margin: 0; }
 
