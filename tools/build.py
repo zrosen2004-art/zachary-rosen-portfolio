@@ -1,81 +1,82 @@
 #!/usr/bin/env python3
 """
-Build the static site from src/content.html.
+Build the static site from content/.
 
-The source file is the whole portfolio as one document. This splits it into a
-home page, one page per project, and an about page, so each project has a URL
-worth sending to one specific employer.
+    content/order.txt        the projects, in display order, one slug per line
+    content/projects/*.html  one file per project: front matter, then markup
+    content/parts/*.html     the blocks shared across pages
 
-Head, nav and footer are written once here rather than living in eleven files.
+Each project becomes its own URL, worth sending to one specific employer.
+Head, nav and footer are written once here rather than in twelve files.
 
     python3 tools/build.py
 """
-import io, os, re, shutil, sys
+import io, os, re, sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC  = os.path.join(ROOT, 'src', 'content.html')
-OUT  = os.path.join(ROOT, 'public')
-SITE = 'https://zachary-rosen.vercel.app'
+ROOT    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONTENT = os.path.join(ROOT, 'content')
+OUT     = os.path.join(ROOT, 'public')
+SITE    = 'https://zachary-rosen.vercel.app'
 
-# id -> (slug, nav/tab title, meta description, index thumbnail)
-PROJECTS = [
-    ('p01', 'foundations-of-form',  'Foundations of Form',
-     'Product Design I in full: measured site observation, a vocabulary of form in plastilina, paper and copper wire, and the purpose-built salt carving tool it all led to.',
-     'assets/p06-1.webp'),
-    ('p09', 'clawed-hopper',        'The Clawed Hopper',
-     'A hopper that stores elastic potential energy in its legs and releases it through a trigger to launch itself.',
-     'assets/claw-final.webp'),
-    ('p02', 'ladder-climber',       'Ladder Climber',
-     'A motor-driven machine engineered to climb a runged ladder, built with a joint-based gripping mechanism.',
-     'assets/p11-1.webp'),
-    ('p03', 'observational-drawing','Observational Drawing',
-     'Charcoal and soft pastel studies of figure and still life, from observation toward expression.',
-     'assets/draw-1.webp'),
-    ('p04', 'empire-shade',         'The Empire Shade',
-     'An Art Deco lampshade whose folds block glare, guide light down, and release it upward.',
-     'assets/p22-1.webp'),
-    ('p05', 'lithophane-lamp',      'Lithophane Lamp',
-     'A trophy-like lamp whose embedded imagery only emerges when lit. SolidWorks, CNC, soldering, 3D print.',
-     'assets/p27-1.webp'),
-    ('p06', 'led-stadium',          'LED Stadium',
-     'A coded, ring-shaped LED installation built like a miniature stadium.',
-     'assets/p28-1.webp'),
-    ('p07', 'modular-seating',      'Modular Seating',
-     'A modular beach chair designed through a regenerative lens, from posture research to materiality.',
-     'assets/p36-1.webp'),
-    ('p08', 'type-in-motion',       'Type in Motion',
-     'A hand-built typeface, op-art compositions and photographic collage. Type, image and movement.',
-     'assets/p41-1.webp'),
-    ('p16', 'everyday-architecture', 'Everyday Architecture',
-     'Eighteen photographs made for Digital Photography, founded in an interest in architecture in everyday life, in Middletown, Connecticut and elsewhere.',
-     'assets/ph-rider.webp'),
-    ('p11', 'brasilia-cathedral',   'Cathedral of Brasilia',
-     'A structural study of Oscar Niemeyer\u2019s Metropolitan Cathedral of Brasilia: sixteen concrete ribs, a 60 metre tension ring, and a scaled prototype.',
-     'assets/bras-sketches.webp'),
-    ('p12', 'long-span-roof',      'Long Span Roof System',
-     'A long span roof designed from four built precedents and prototyped as a working scale model with masts, ribs, cables and netting.',
-     'assets/roof-final.webp'),
-]
 
-# ---------------------------------------------------------------- source parts
+def read_projects():
+    """Every project, in the order content/order.txt gives them.
 
-def read_source():
-    s = io.open(SRC, encoding='utf-8').read()
-    def block(pattern):
-        m = re.search(pattern, s, re.S)
-        if not m:
-            sys.exit('build: could not find ' + pattern[:40])
-        return m.group(0)
-    parts = {
-        'hero':    block(r'<header class="hero" id="top">.*?</header>'),
-        'intro':   block(r'<section class="intro wrap" id="about-intro">.*?</section>'),
-        'caps':    block(r'<section class="caps" id="capabilities">.*?\n</section>'),
-        'edu':     block(r'<section class="edu wrap" id="about">.*?\n</section>'),
-        'contact': block(r'<footer class="contact wrap" id="contact">.*?</footer>'),
-    }
-    for pid, *_ in PROJECTS:
-        parts[pid] = block(r'<section class="project wrap" id="%s">.*?\n</section>' % pid)
+    Front matter is `key: value` lines between --- fences; everything after
+    the closing fence is the section markup, used verbatim. The slug is the
+    filename, so a project cannot disagree with its own URL.
+    """
+    order_path = os.path.join(CONTENT, 'order.txt')
+    slugs = [l.strip() for l in io.open(order_path, encoding='utf-8')
+             if l.strip() and not l.startswith('#')]
+
+    on_disk = {f[:-5] for f in os.listdir(os.path.join(CONTENT, 'projects'))
+               if f.endswith('.html')}
+    missing, unlisted = set(slugs) - on_disk, on_disk - set(slugs)
+    if missing:
+        sys.exit('build: order.txt lists %s, which has no file' % ', '.join(sorted(missing)))
+    if unlisted:
+        sys.exit('build: %s has no line in order.txt, so it would never be '
+                 'linked' % ', '.join(sorted(unlisted)))
+
+    projects = []
+    for slug in slugs:
+        raw = io.open(os.path.join(CONTENT, 'projects', slug + '.html'),
+                      encoding='utf-8').read()
+        if not raw.startswith('---\n'):
+            sys.exit('build: %s is missing its front matter' % slug)
+        fm, _, body = raw[4:].partition('\n---\n')
+        meta = {}
+        for line in fm.splitlines():
+            if line.strip():
+                k, _, v = line.partition(':')
+                meta[k.strip()] = v.strip()
+        for field in ('title', 'description', 'thumb'):
+            if not meta.get(field):
+                sys.exit('build: %s has no %s' % (slug, field))
+        meta['slug'] = slug
+        meta['body'] = body.strip()
+        # the sticky bar already names the course; the index reuses it rather
+        # than asking anyone to type it in two places
+        m = re.search(r'<span class="project__course">([^<]+)</span>', meta['body'])
+        meta['course'] = m.group(1) if m else ''
+        projects.append(meta)
+    return projects
+
+
+def read_parts():
+    parts = {}
+    for f in os.listdir(os.path.join(CONTENT, 'parts')):
+        if f.endswith('.html'):
+            parts[f[:-5]] = io.open(os.path.join(CONTENT, 'parts', f),
+                                    encoding='utf-8').read().strip()
+    for name in ('hero', 'intro', 'capabilities', 'education', 'contact'):
+        if name not in parts:
+            sys.exit('build: content/parts/%s.html is missing' % name)
     return parts
+
+
+PROJECTS = read_projects()
 
 def rootify(html):
     """Make every asset reference root-absolute so it resolves at any depth.
@@ -188,8 +189,8 @@ HERO_SCRIPTS = '''<script type="importmap">
 
 def work_index():
     rows = []
-    for i, (pid, slug, title, _desc, thumb) in enumerate(PROJECTS, 1):
-        course = COURSE[pid]
+    for i, p in enumerate(PROJECTS, 1):
+        slug, title, thumb, course = p['slug'], p['title'], p['thumb'], p['course']
         rows.append(f'''    <a class="index__row" href="/work/{slug}">
       <span class="n">{i:02d}</span>
       <span class="index__thumb"><img src="/{thumb}" alt="" loading="lazy" decoding="async" style="view-transition-name:proj-{slug}" /></span>
@@ -207,18 +208,16 @@ def work_index():
   </div>
 </section>'''
 
-COURSE = {}   # filled from the source project markup
-
 def project_nav(i):
     prev_ = PROJECTS[i-1] if i > 0 else None
     next_ = PROJECTS[i+1] if i < len(PROJECTS)-1 else None
     a = []
     if prev_:
-        a.append(f'<a class="pager__link" href="/work/{prev_[1]}"><span class="mono">Previous</span>{prev_[2]}</a>')
+        a.append(f'<a class="pager__link" href="/work/{prev_["slug"]}"><span class="mono">Previous</span>{prev_["title"]}</a>')
     else:
         a.append('<span></span>')
     if next_:
-        a.append(f'<a class="pager__link pager__link--next" href="/work/{next_[1]}"><span class="mono">Next</span>{next_[2]}</a>')
+        a.append(f'<a class="pager__link pager__link--next" href="/work/{next_["slug"]}"><span class="mono">Next</span>{next_["title"]}</a>')
     else:
         a.append('<span></span>')
     return '<nav class="pager wrap" aria-label="More projects">\n  %s\n</nav>' % '\n  '.join(a)
@@ -227,13 +226,7 @@ def project_nav(i):
 # ---------------------------------------------------------------- build
 
 def main():
-    parts = read_source()
-
-    # pull the course label out of each project's sticky bar for the index
-    for pid, *_ in PROJECTS:
-        m = re.search(r'<span class="project__course">([^<]+)</span>', parts[pid])
-        COURSE[pid] = m.group(1) if m else ''
-
+    parts = read_parts()
     os.makedirs(os.path.join(OUT, 'work'), exist_ok=True)
 
     # ---- home
@@ -248,8 +241,9 @@ def main():
     io.open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(home)
 
     # ---- one page per project
-    for i, (pid, slug, title, desc, thumb) in enumerate(PROJECTS):
-        body = rootify(parts[pid])
+    for i, p in enumerate(PROJECTS):
+        slug, title, desc, thumb = p['slug'], p['title'], p['description'], p['thumb']
+        body = rootify(p['body'])
         body = body.replace('<section class="project wrap"', '<section class="project project--page wrap"', 1)
         body = re.sub(r'<span class="project__num">\d+</span>',
                       '<span class="project__num">%02d</span>' % (i + 1), body, count=1)
@@ -267,14 +261,14 @@ def main():
                   SITE + '/about')
              + '<div class="page-head wrap"><h1 class="page-head__title">About</h1></div>\n\n'
              + rootify(parts['intro']) + '\n\n'
-             + rootify(parts['caps']) + '\n\n'
-             + rootify(parts['edu']) + '\n\n'
+             + rootify(parts['capabilities']) + '\n\n'
+             + rootify(parts['education']) + '\n\n'
              + rootify(parts['contact'])
              + tail('<script defer src="/_vercel/insights/script.js"></script>'))
     io.open(os.path.join(OUT, 'about.html'), 'w', encoding='utf-8').write(about)
 
     # ---- sitemap
-    urls = [SITE + '/', SITE + '/about'] + [f'{SITE}/work/{s}' for _, s, *_ in PROJECTS]
+    urls = [SITE + '/', SITE + '/about'] + [f'{SITE}/work/{p["slug"]}' for p in PROJECTS]
     body = '\n'.join('  <url><loc>%s</loc><changefreq>monthly</changefreq></url>' % u for u in urls)
     io.open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -282,7 +276,7 @@ def main():
 
     # pages retired by a merge or a removal must not stay on disk: Vercel
     # serves whatever is in public/, so a stale file outlives the project.
-    keep = {slug + '.html' for _, slug, *_ in PROJECTS}
+    keep = {p['slug'] + '.html' for p in PROJECTS}
     for f in os.listdir(os.path.join(OUT, 'work')):
         if f.endswith('.html') and f not in keep:
             os.remove(os.path.join(OUT, 'work', f))

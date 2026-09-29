@@ -1,0 +1,14 @@
+# Display order for Selected Work, the project pages and the prev/next
+# pager. One slug per line; reorder these lines to reorder the site.
+foundations-of-form
+clawed-hopper
+ladder-climber
+observational-drawing
+empire-shade
+lithophane-lamp
+led-stadium
+modular-seating
+type-in-motion
+everyday-architecture
+brasilia-cathedral
+long-span-roof
