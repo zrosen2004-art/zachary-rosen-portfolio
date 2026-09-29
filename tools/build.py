@@ -168,22 +168,10 @@ def tail(scripts=''):
 </html>
 '''
 
-HERO_SCRIPTS = '''<script type="importmap">
-{
-  "imports": {
-    "three": "/vendor/three.module.js",
-    "three/addons/": "/vendor/addons/"
-  }
-}
-</script>
-<script type="module">
-  /* The hero scene is decoration with a 1.3 MB dependency: let the page paint
-     and settle first, then bring it in. */
-  var start = function () { import('/scenes.js'); };
-  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2500 });
-  else window.addEventListener('load', function () { setTimeout(start, 200); });
-</script>
-<script defer src="/_vercel/insights/script.js"></script>'''
+# The home page once loaded three.js for a WebGL hero. The hero is plain type
+# now, so the home page carries exactly what every other page carries.
+HOME_SCRIPTS = '<script defer src="/_vercel/insights/script.js"></script>'
+PAGE_SCRIPTS = HOME_SCRIPTS
 
 # ---------------------------------------------------------------- page bodies
 
@@ -237,7 +225,7 @@ def main():
             + rootify(parts['intro']) + '\n\n'
             + work_index() + '\n\n'
             + rootify(parts['contact'])
-            + tail(HERO_SCRIPTS))
+            + tail(HOME_SCRIPTS))
     io.open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(home)
 
     # ---- one page per project
@@ -252,7 +240,7 @@ def main():
         page = (head(f'{title} &middot; Zachary Rosen', desc, f'{SITE}/work/{slug}', og=(thumb, None, None, ''))
                 + body + '\n\n' + project_nav(i) + '\n\n'
                 + rootify(parts['contact'])
-                + tail('<script defer src="/_vercel/insights/script.js"></script>'))
+                + tail(PAGE_SCRIPTS))
         io.open(os.path.join(OUT, 'work', slug + '.html'), 'w', encoding='utf-8').write(page)
 
     # ---- about
@@ -264,7 +252,7 @@ def main():
              + rootify(parts['capabilities']) + '\n\n'
              + rootify(parts['education']) + '\n\n'
              + rootify(parts['contact'])
-             + tail('<script defer src="/_vercel/insights/script.js"></script>'))
+             + tail(PAGE_SCRIPTS))
     io.open(os.path.join(OUT, 'about.html'), 'w', encoding='utf-8').write(about)
 
     # ---- sitemap

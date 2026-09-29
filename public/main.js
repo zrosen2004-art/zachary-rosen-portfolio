@@ -63,14 +63,13 @@
   /* ---------- Progress bar + nav state ---------- */
   var bar = document.getElementById('scrollbar');
   var nav = document.getElementById('nav');
-  /* Project and about pages have no hero behind the nav, so it is a solid bar
-     from the first pixel; on the home page it only solidifies past the hero. */
-  if (nav && !hero) nav.classList.add('solid');
+  /* Nothing sits behind the nav on any page now that the hero is plain type,
+     so it is the same solid bar everywhere rather than fading in past a scene. */
+  if (nav) nav.classList.add('solid');
   function onScroll() {
     var st = window.pageYOffset || document.documentElement.scrollTop;
     var docH = document.documentElement.scrollHeight - window.innerHeight;
     if (bar) bar.style.width = (docH > 0 ? (st / docH) * 100 : 0) + '%';
-    if (nav && hero) nav.classList.toggle('solid', st > hero.offsetHeight - 90);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
