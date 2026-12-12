@@ -365,6 +365,10 @@ section { position: relative; }
 @media (max-width: 760px){
   .jrow { flex-wrap: wrap; }
   .jrow .frame { flex: 1 1 100%; }
+  /* A portrait frame at full phone width is ~700px tall, so a page of phone
+     photos scrolls for ever. Tall frames pair up instead, which is the same
+     two-across the galleries fall back to. */
+  .jrow .frame.portrait { flex: 1 1 calc(50% - 4px); }
 }
 
 /* chapter header: label left, description right, on one band */
@@ -406,9 +410,12 @@ section { position: relative; }
 .gal .tall { aspect-ratio: 3/4; }
 .gal .wide { aspect-ratio: 16/9; }
 .project .gal.compact { max-width: min(58%, 720px); margin-inline: 0; }
+/* Same idea for a justified row: two tall frames across the full bleed would
+   make a 900px-high band, so the row keeps to part of the measure. */
+.project .jrow.compact { max-width: min(62%, 900px); margin-inline: 0; }
 /* 58% of a phone is two postage stamps: supporting images take the full
    column there, like every other row. */
-@media (max-width: 760px){ .project .gal.compact { max-width: none; } }
+@media (max-width: 760px){ .project .gal.compact, .project .jrow.compact { max-width: none; } }
 @media (max-width: 760px){
   .gal.two, .gal.three, .gal.four, .gal.l-r, .gal.r-l { grid-template-columns: 1fr 1fr; }
 }

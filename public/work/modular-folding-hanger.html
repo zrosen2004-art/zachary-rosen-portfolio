@@ -56,89 +56,65 @@
     </div>
   </div>
 
-  <div class="gal three reveal">
-    <div class="frame doc"><img src="/assets/hang-open.webp" style="view-transition-name:proj-modular-folding-hanger" alt="Render of the hanger with both arms locked open" loading="lazy" decoding="async" /><span class="cap">Open</span></div>
-    <div class="frame doc"><img src="/assets/hang-folded.webp" alt="Render of the hanger with both arms folded down" loading="lazy" decoding="async" /><span class="cap">Folded</span></div>
-    <div class="frame zoom tall"><img src="/assets/hang-neckline.webp" alt="A hand easing the folded hanger out through the neckline of a hooded sweatshirt" loading="lazy" decoding="async" /><span class="cap">Through the collar, not over it</span></div>
+  <div class="jrow reveal">
+    <div class="frame doc zoom" style="--ar:1600/843;--g:1.898"><img src="/assets/hang-open.webp" style="view-transition-name:proj-modular-folding-hanger" alt="Render of the hanger with both arms locked open" loading="lazy" decoding="async" /><span class="cap">Open</span></div>
+    <div class="frame doc zoom portrait" style="--ar:436/1162;--g:0.375"><img src="/assets/hang-folded.webp" alt="Render of the hanger with both arms folded down" loading="lazy" decoding="async" /><span class="cap">Folded</span></div>
   </div>
 
-  <div class="gal three reveal">
-    <div class="frame clip tall">
-      <video poster="/assets/hang-clip-release-poster.webp" muted loop playsinline preload="none" aria-label="Pushing the button so the arms drop and a shirt comes free">
-        <source src="/assets/hang-clip-release.mp4" type="video/mp4" />
-        <source src="/assets/hang-clip-release.webm" type="video/webm" />
-      </video>
-      <span class="cap">Push: the arms drop, the shirt comes off</span>
-    </div>
-    <div class="frame clip tall">
-      <video poster="/assets/hang-clip-collar-poster.webp" muted loop playsinline preload="none" aria-label="The folded hanger eased through the neck of a hooded sweatshirt">
-        <source src="/assets/hang-clip-collar.mp4" type="video/mp4" />
-        <source src="/assets/hang-clip-collar.webm" type="video/webm" />
-      </video>
-      <span class="cap">Folded, through the collar</span>
-    </div>
-    <div class="frame clip tall">
-      <video poster="/assets/hang-clip-remove-poster.webp" muted loop playsinline preload="none" aria-label="Lifting the hanger out of a hoodie and back onto the rail">
-        <source src="/assets/hang-clip-remove.mp4" type="video/mp4" />
-        <source src="/assets/hang-clip-remove.webm" type="video/webm" />
-      </video>
-      <span class="cap">Out, and back on the rail</span>
-    </div>
-  </div>
-
-  <div class="stats reveal">
-    <div class="stat"><span class="stat__n">25</span><span class="stat__l mono">good copies made</span></div>
-    <div class="stat"><span class="stat__n">6</span><span class="stat__l mono">custom parts per hanger</span></div>
-    <div class="stat"><span class="stat__n">3</span><span class="stat__l mono">fabrication processes</span></div>
+  <div class="chap chap--lead reveal">
+    <p class="mono subhead accent">Design for scale</p>
+    <p class="chap__txt">A hanger whose arms drop at the push of a button, so a shirt comes off without being pulled over the hook &mdash; designed for small-batch production across 3D printing, injection molding and vacuum forming, and then made twenty-five times. What follows is the project in the order it happened.</p>
   </div>
 
   <div class="chap reveal">
     <p class="mono subhead">Preliminary sketches</p>
-    <p class="chap__txt">I wanted a product that was modular and intuitive, built around a snap fit &mdash; both for an easier user experience and to solve the utility problem of an everyday hanger. The first sketches worked out the utility; classmates and a few mechanism concepts decided the rest.</p>
+    <p class="chap__txt">I wanted something modular and intuitive, built around a snap fit &mdash; both for an easier user experience and to solve the utility problem of an everyday hanger. The first sketches set out to explain that utility; conversations with classmates and a handful of mechanism concepts decided the rest.</p>
   </div>
 
-  <div class="gal two compact reveal">
-    <div class="frame doc"><img src="/assets/hang-sketch-annot.webp" alt="Annotated concept sketch naming the button, cover and pivot screws" loading="lazy" decoding="async" /><span class="cap">The mechanism, annotated</span></div>
-    <div class="frame doc"><img src="/assets/hang-sketch.webp" alt="Notebook page of concept sketches for the folding hanger" loading="lazy" decoding="async" /><span class="cap">Explaining the utility</span></div>
+  <div class="jrow reveal">
+    <div class="frame doc zoom" style="--ar:1100/617;--g:1.783"><img src="/assets/hang-sketch-annot.webp" alt="Annotated concept sketch naming the button, cover and pivot screws" loading="lazy" decoding="async" /><span class="cap">Explaining the utility</span></div>
+    <div class="frame doc zoom portrait" style="--ar:900/1600;--g:0.562"><img src="/assets/hang-sketch.webp" alt="Notebook page of concept sketches for the folding hanger" loading="lazy" decoding="async" /><span class="cap">Mechanism concepts</span></div>
   </div>
 
   <div class="chap reveal">
     <p class="mono subhead">Onshape designs</p>
-    <p class="chap__txt">Hub, arms, latch and cover modelled as separate parts, so each could be printed and swapped on its own. The geometry that mattered was the notch at each arm&rsquo;s pivot: the latch tab drops into it to lock the arm open.</p>
+    <p class="chap__txt">Hub, arms, latch and cover were modelled as separate parts so each could be printed and swapped on its own. The geometry that mattered was the notch at each arm&rsquo;s pivot: a tab on the latch drops into it to lock the arm open, and lifting the latch frees it.</p>
   </div>
 
-  <div class="gal three reveal">
-    <div class="frame doc"><img src="/assets/hang-cad-hub.webp" alt="Onshape model of the hub with its built-in hook" loading="lazy" decoding="async" /><span class="cap">Hub and hook</span></div>
-    <div class="frame doc"><img src="/assets/hang-cad-arm.webp" alt="Onshape model of an arm showing the pivot and locking notch" loading="lazy" decoding="async" /><span class="cap">Arm pivot and notch</span></div>
-    <div class="frame doc"><img src="/assets/hang-cad-latch2.webp" alt="Onshape model of the latch part" loading="lazy" decoding="async" /><span class="cap">Latch</span></div>
+  <div class="jrow reveal">
+    <div class="frame doc zoom" style="--ar:981/736;--g:1.333"><img src="/assets/hang-cad-hub.webp" alt="Onshape model of the hub with its built-in hook" loading="lazy" decoding="async" /><span class="cap">Hub and hook</span></div>
+    <div class="frame doc zoom" style="--ar:1000/750;--g:1.333"><img src="/assets/hang-cad-arm.webp" alt="Onshape model of an arm showing the pivot and locking notch" loading="lazy" decoding="async" /><span class="cap">Arm, pivot and notch</span></div>
+    <div class="frame doc zoom" style="--ar:760/570;--g:1.333"><img src="/assets/hang-cad-latch2.webp" alt="Onshape model of the latch part" loading="lazy" decoding="async" /><span class="cap">Latch</span></div>
   </div>
 
-  <div class="gal three reveal">
-    <div class="frame doc"><img src="/assets/hang-cad-cover.webp" alt="Onshape model of the mechanism cover with its button arrow" loading="lazy" decoding="async" /><span class="cap">Cover</span></div>
-    <div class="frame doc"><img src="/assets/hang-cad-sleeve.webp" alt="CAD of the ribbed grip sleeve" loading="lazy" decoding="async" /><span class="cap">Grip sleeve</span></div>
-    <div class="frame doc"><img src="/assets/hang-cad-assembly.webp" alt="Render of the full hanger assembly" loading="lazy" decoding="async" /><span class="cap">Full assembly</span></div>
+  <div class="jrow reveal">
+    <div class="frame doc zoom" style="--ar:720/540;--g:1.333"><img src="/assets/hang-cad-cover.webp" alt="Onshape model of the mechanism cover with its button arrow" loading="lazy" decoding="async" /><span class="cap">Cover, with the button arrow</span></div>
+    <div class="frame doc zoom" style="--ar:1100/1060;--g:1.038"><img src="/assets/hang-cad-sleeve.webp" alt="Onshape model of the ribbed grip sleeve" loading="lazy" decoding="async" /><span class="cap">The sleeve in CAD</span></div>
+    <div class="frame doc zoom" style="--ar:1000/750;--g:1.333"><img src="/assets/hang-cad-assembly.webp" alt="Render of the full hanger assembly" loading="lazy" decoding="async" /><span class="cap">All five parts assembled</span></div>
+  </div>
+
+  <div class="chap reveal">
+    <p class="mono subhead">Examples of failed prints</p>
+    <p class="chap__txt">Short shots came from feeding straight into the cavity, and were fixed by moving the gate to the top of the mold. Parts stuck because the cavity was too deep and the parting line too high. Halves shifted under pressure and flashed until the alignment pins were redesigned. PETG molds softened and melted into themselves after about five shots.</p>
+  </div>
+
+  <div class="jrow reveal">
+    <div class="frame zoom portrait" style="--ar:664/1182;--g:0.562"><img src="/assets/hang-fail-flash.webp" alt="An orange moulded part with heavy flash across the mold face" loading="lazy" decoding="async" /><span class="cap">Flash across the face</span></div>
+    <div class="frame zoom portrait" style="--ar:664/1182;--g:0.562"><img src="/assets/hang-shot-fail.webp" alt="An overflowed orange shot held in the hand" loading="lazy" decoding="async" /><span class="cap">Overflow at the gate</span></div>
+    <div class="frame zoom portrait" style="--ar:666/1182;--g:0.563"><img src="/assets/hang-mold-melt.webp" alt="A PETG mold deformed and melted after repeated shots" loading="lazy" decoding="async" /><span class="cap">PETG, melted into itself</span></div>
+    <div class="frame zoom" style="--ar:1182/664;--g:1.780"><img src="/assets/hang-molder.webp" alt="Molds clamped on the benchtop injection molder" loading="lazy" decoding="async" /><span class="cap">The benchtop molder</span></div>
   </div>
 
   <div class="chap reveal">
     <p class="mono subhead">PLA models, assemblies and tests</p>
-    <p class="chap__txt">Cheap prints first, to find out what the mechanism wanted before committing to a mold. The first latch was a living hinge; the first review turned it into a button, thicker and deeper so it locks under load. The second added a spring between the latch and the hub, which raised the weight the arms could carry and made the lock consistent.</p>
+    <p class="chap__txt">Cheap prints first, to find out what the mechanism wanted before committing to a mold. The first latch was a living hinge; the first design review turned it into a button, thicker and deeper so it holds under load. The second added a spring between latch and hub, which raised the weight the arms could carry and made the lock consistent.</p>
   </div>
 
-  <div class="gal three reveal">
-    <div class="frame zoom tall"><img src="/assets/hang-print1.webp" alt="First printed prototype with a blue latch in the hub" loading="lazy" decoding="async" /><span class="cap">The living-hinge latch</span></div>
-    <div class="frame zoom"><img src="/assets/hang-mech.webp" alt="Close-up of the assembled hub, cover screws and blue latch" loading="lazy" decoding="async" /><span class="cap">Button latch, after review one</span></div>
-    <div class="frame zoom tall"><img src="/assets/hang-purple2.webp" alt="A lilac PLA prototype held open on a workbench" loading="lazy" decoding="async" /><span class="cap">PLA, open</span></div>
-  </div>
-
-  <div class="chap reveal">
-    <p class="mono subhead">Failed prints and molds</p>
-    <p class="chap__txt">Short shots came from feeding straight into the cavity, fixed by moving the gate to the top of the mold. Parts stuck because the cavity was too deep and the parting line too high. Halves shifted under pressure and flashed until the alignment pins were redesigned. And PETG molds softened and melted into themselves after about five shots.</p>
-  </div>
-
-  <div class="gal three reveal">
-    <div class="frame zoom tall"><img src="/assets/hang-fail-flash.webp" alt="An orange moulded part with heavy flash across the mold face" loading="lazy" decoding="async" /><span class="cap">Flash across the face</span></div>
-    <div class="frame zoom tall"><img src="/assets/hang-shot-fail.webp" alt="An overflowed orange shot held in the hand" loading="lazy" decoding="async" /><span class="cap">Overflow</span></div>
-    <div class="frame zoom tall"><img src="/assets/hang-mold-melt.webp" alt="A PETG mold deformed and melted after repeated shots" loading="lazy" decoding="async" /><span class="cap">A PETG mold, melted into itself</span></div>
+  <div class="jrow reveal">
+    <div class="frame zoom portrait" style="--ar:900/1600;--g:0.562"><img src="/assets/hang-print1.webp" alt="First printed prototype with a blue latch in the hub" loading="lazy" decoding="async" /><span class="cap">First print: a living-hinge latch</span></div>
+    <div class="frame zoom" style="--ar:1182/664;--g:1.780"><img src="/assets/hang-mech.webp" alt="Close-up of the assembled hub, cover screws and blue latch" loading="lazy" decoding="async" /><span class="cap">The button latch that replaced it</span></div>
+    <div class="frame zoom portrait" style="--ar:666/1182;--g:0.563"><img src="/assets/hang-purple2.webp" alt="A lilac PLA prototype held open on a workbench" loading="lazy" decoding="async" /><span class="cap">PLA, assembled</span></div>
+    <div class="frame zoom portrait" style="--ar:665/1182;--g:0.563"><img src="/assets/hang-neckline.webp" alt="A hand easing the folded hanger out through the neckline of a hooded sweatshirt" loading="lazy" decoding="async" /><span class="cap">Tested through a collar</span></div>
   </div>
 
   <div class="chap reveal">
@@ -146,54 +122,71 @@
     <p class="chap__txt">Resin held up where PETG did not, and filled more consistently. I evened out the latch cavity depth and rounded its edges after a print got stuck, and again when the first mold snapped.</p>
   </div>
 
-  <div class="gal three reveal">
-    <div class="frame doc"><img src="/assets/hang-cad-mold.webp" alt="CAD of the two-part injection mold" loading="lazy" decoding="async" /><span class="cap">The mold in CAD</span></div>
-    <div class="frame zoom"><img src="/assets/hang-molder.webp" alt="Molds clamped on the benchtop injection molder" loading="lazy" decoding="async" /><span class="cap">On the benchtop molder</span></div>
-    <div class="frame zoom"><img src="/assets/hang-resin.webp" alt="Clear resin mold halves laid out after curing" loading="lazy" decoding="async" /><span class="cap">Resin, which survived the run</span></div>
+  <div class="jrow reveal">
+    <div class="frame doc zoom portrait" style="--ar:862/1106;--g:0.779"><img src="/assets/hang-cad-mold.webp" alt="CAD of the two-part injection mold" loading="lazy" decoding="async" /><span class="cap">The mold in CAD</span></div>
+    <div class="frame zoom" style="--ar:1182/666;--g:1.775"><img src="/assets/hang-resin.webp" alt="Clear resin mold halves laid out after curing" loading="lazy" decoding="async" /><span class="cap">Resin, which survived the run</span></div>
   </div>
 
   <div class="chap reveal">
     <p class="mono subhead">Altering designs, methods and materials</p>
-    <p class="chap__txt">Two changes mattered most: the injection molds were reoriented so the plastic entered from the top rather than the sides, and elastic springs went into the hub for strength and consistency. I also changed the hook&rsquo;s material, and tried separating the hook from the hub &mdash; which failed, because the vacuum-formed part was not sturdy enough to carry clothing. Rather than abandon the process, I moved it to a sleeve running from mid-arm to the tip.</p>
+    <p class="chap__txt">Two changes mattered most: the molds were reoriented so plastic entered from the top rather than the sides, and elastic springs went into the hub for strength and consistency. I also changed the hook&rsquo;s material, and tried separating the hook from the hub &mdash; which failed, because the vacuum-formed part was not sturdy enough to carry clothing. Rather than abandon the process, I moved it to a grip sleeve running from mid-arm to the tip.</p>
   </div>
 
-  <div class="gal two compact reveal">
-    <div class="frame doc"><img src="/assets/hang-sleeve-cad.webp" alt="Grey render of the ribbed grip sleeve" loading="lazy" decoding="async" /><span class="cap">The sleeve that replaced the formed hook</span></div>
-    <div class="frame zoom tall"><img src="/assets/hang-sleeves.webp" alt="Three vacuum-formed grip sleeves in different materials" loading="lazy" decoding="async" /><span class="cap">Formed, trimmed by hand</span></div>
-  </div>
-
-  <div class="chap reveal">
-    <p class="mono subhead">The process, recapped</p>
-  </div>
-
-  <div class="gal two compact reveal">
-    <div class="frame doc"><img src="/assets/hang-recap.webp" alt="A hand-drawn storyboard recapping the design process" loading="lazy" decoding="async" /><span class="cap">The process, start to finish</span></div>
-    <div class="frame doc"><img src="/assets/hang-mechanism.webp" alt="Cutaway render showing the latch and arm pivots inside the hub" loading="lazy" decoding="async" /><span class="cap">Inside the hub</span></div>
+  <div class="jrow compact reveal">
+    <div class="frame doc zoom portrait" style="--ar:1172/1176;--g:0.997"><img src="/assets/hang-sleeve-cad.webp" alt="Grey render of the ribbed grip sleeve on the arm" loading="lazy" decoding="async" /><span class="cap">On the arm, mid-arm to tip</span></div>
+    <div class="frame zoom portrait" style="--ar:666/1182;--g:0.563"><img src="/assets/hang-sleeves.webp" alt="Three vacuum-formed grip sleeves in different materials" loading="lazy" decoding="async" /><span class="cap">Formed, trimmed by hand</span></div>
   </div>
 
   <div class="chap reveal">
-    <p class="mono subhead">Final parts and twenty-five copies</p>
-    <p class="chap__txt">Six custom parts per hanger, three fabrication processes, assembled and checked one at a time. A copy counted only if every part assembled, every part was usable, and the mechanism worked: arms lock open, drop when the button is pushed, click back into place.</p>
+    <p class="mono subhead">Recap: the parts, the mechanism, twenty-five copies</p>
+    <p class="chap__txt">Sketch, print, mold, assemble, test, and back again &mdash; every loop in that diagram was run more than once. It ends in five custom parts across three fabrication processes, a hub where the spring pushes the latch tabs back into the arm notches so the lock resets itself, and twenty-five copies. A copy counted only if every part assembled, every part was usable, and the mechanism worked.</p>
   </div>
 
-  <div class="gal two compact reveal">
-    <div class="frame zoom tall"><img src="/assets/hang-parts-flat.webp" alt="The five custom parts laid out: arm, hub with hook, latch, cover and sleeve" loading="lazy" decoding="async" /><span class="cap">Every custom part</span></div>
-    <div class="frame zoom tall"><img src="/assets/hang-25.webp" alt="Twenty-five assembled hangers laid out in rows on a workbench" loading="lazy" decoding="async" /><span class="cap">Twenty-five</span></div>
+  <div class="jrow reveal">
+    <div class="frame doc zoom portrait" style="--ar:900/1600;--g:0.562"><img src="/assets/hang-recap.webp" alt="A hand-drawn storyboard recapping the design process" loading="lazy" decoding="async" /><span class="cap">The process, drawn out</span></div>
+    <div class="frame zoom portrait" style="--ar:900/1600;--g:0.562"><img src="/assets/hang-parts-flat.webp" alt="The five custom parts laid out: arm, hub with hook, latch, cover and sleeve" loading="lazy" decoding="async" /><span class="cap">Every custom part</span></div>
+    <div class="frame doc zoom portrait" style="--ar:612/1070;--g:0.572"><img src="/assets/hang-mechanism.webp" alt="Cutaway render showing the latch and arm pivots inside the hub" loading="lazy" decoding="async" /><span class="cap">Inside the hub: tabs in the notches</span></div>
+    <div class="frame zoom portrait" style="--ar:900/1600;--g:0.562"><img src="/assets/hang-25.webp" alt="Twenty-five assembled hangers laid out in rows on a workbench" loading="lazy" decoding="async" /><span class="cap">Twenty-five copies</span></div>
   </div>
+
   <div class="chap reveal">
     <p class="mono subhead">Final testing and instructions for use</p>
-    <p class="chap__txt">The test that mattered was whether someone who had never seen it could pick it up and use it. The last round of review comments went entirely into making that true.</p>
+    <p class="chap__txt">The test that mattered was whether someone who had never seen it could pick it up and use it: push the button, the arms drop, the shirt comes off; fold it and it passes through a collar; click it back and it carries a jacket. The last round of review comments went entirely into making that true, and the project ends with a one-page instruction sheet.</p>
   </div>
 
-  <div class="gal three reveal">
-    <div class="frame zoom tall"><img src="/assets/hang-jacket.webp" alt="The hanger carrying a heavy jacket on a closet rail" loading="lazy" decoding="async" /><span class="cap">Carrying a jacket</span></div>
-    <div class="frame zoom"><img src="/assets/hang-closet.webp" alt="The hanger on a rail alongside ordinary hangers" loading="lazy" decoding="async" /><span class="cap">Among ordinary hangers</span></div>
-    <div class="frame doc"><img src="/assets/hang-instructions.webp" alt="One-page printed instruction sheet for the hanger" loading="lazy" decoding="async" /><span class="cap">Instructions for use</span></div>
+  <div class="jrow reveal">
+    <div class="frame clip portrait" style="--ar:640/1136;--g:0.563">
+      <video poster="/assets/hang-clip-release-poster.webp" muted loop playsinline preload="none" aria-label="Pushing the button so the arms drop and a shirt comes free">
+        <source src="/assets/hang-clip-release.mp4" type="video/mp4" />
+        <source src="/assets/hang-clip-release.webm" type="video/webm" />
+      </video>
+      <span class="cap">Push: the arms drop</span>
+    </div>
+    <div class="frame clip portrait" style="--ar:640/1136;--g:0.563">
+      <video poster="/assets/hang-clip-collar-poster.webp" muted loop playsinline preload="none" aria-label="The folded hanger eased through the neck of a hooded sweatshirt">
+        <source src="/assets/hang-clip-collar.mp4" type="video/mp4" />
+        <source src="/assets/hang-clip-collar.webm" type="video/webm" />
+      </video>
+      <span class="cap">Folded, through the collar</span>
+    </div>
+    <div class="frame clip portrait" style="--ar:640/1136;--g:0.563">
+      <video poster="/assets/hang-clip-remove-poster.webp" muted loop playsinline preload="none" aria-label="Lifting the hanger out of a hoodie and back onto the rail">
+        <source src="/assets/hang-clip-remove.mp4" type="video/mp4" />
+        <source src="/assets/hang-clip-remove.webm" type="video/webm" />
+      </video>
+      <span class="cap">Out, and back on the rail</span>
+    </div>
+    <div class="frame zoom portrait" style="--ar:900/1600;--g:0.562"><img src="/assets/hang-jacket.webp" alt="The hanger carrying a heavy jacket on a closet rail" loading="lazy" decoding="async" /><span class="cap">Carrying a jacket</span></div>
+  </div>
+
+  <div class="jrow reveal">
+    <div class="frame zoom" style="--ar:1182/666;--g:1.775"><img src="/assets/hang-closet.webp" alt="The hanger on a rail alongside ordinary hangers" loading="lazy" decoding="async" /><span class="cap">Among ordinary hangers</span></div>
+    <div class="frame doc zoom portrait" style="--ar:1237/1600;--g:0.773"><img src="/assets/hang-instructions.webp" alt="One-page printed instruction sheet for the hanger" loading="lazy" decoding="async" /><span class="cap">Instructions for use</span></div>
   </div>
 
   <div class="chap reveal">
     <p class="mono subhead">Major statistical findings</p>
-    <p class="chap__txt">One critical dimension per part, measured by caliper across all 25 copies. The vacuum-formed sleeve varied most by a wide margin: hand trimming, mold release with and without vaseline, and sheet thinning all compound. The injection-molded latch had the next widest range, most likely marginal heating and cooling variation as the mold wore. Everything printed or molded was otherwise consistent to a single caliper step.</p>
+    <p class="chap__txt">One critical dimension per part, measured by caliper across all twenty-five copies. The vacuum-formed sleeve varied most by a wide margin: hand trimming, mold release with and without vaseline, and the behaviour of the melted sheet as it leaves the former all compound. The injection-molded latch had the next widest range, most likely marginal heating and cooling variation as the mold wore.</p>
   </div>
 
   <div class="ptable reveal">
@@ -209,18 +202,18 @@
     </table>
   </div>
 
-  <div class="gal two compact reveal">
-    <div class="frame doc"><img src="/assets/hang-h-latch.webp" alt="Histogram of latch tab width measurements" loading="lazy" decoding="async" /><span class="cap">Latch: tight, close to normal</span></div>
-    <div class="frame doc"><img src="/assets/hang-h-grip.webp" alt="Histogram of grip sleeve width measurements" loading="lazy" decoding="async" /><span class="cap">Grip sleeve: wide and uneven</span></div>
+  <div class="jrow reveal">
+    <div class="frame doc zoom" style="--ar:894/522;--g:1.713"><img src="/assets/hang-h-latch.webp" alt="Histogram of latch tab width measurements" loading="lazy" decoding="async" /><span class="cap">Latch: tight, close to normal</span></div>
+    <div class="frame doc zoom" style="--ar:892/520;--g:1.715"><img src="/assets/hang-h-grip.webp" alt="Histogram of grip sleeve width measurements" loading="lazy" decoding="async" /><span class="cap">Grip sleeve: wide and uneven</span></div>
   </div>
 
   <div class="chap reveal">
     <p class="mono subhead">Biggest takeaways</p>
-    <p class="chap__txt">A solid foundation helped: the conceptual sketches gave me something to measure every later version against. Early trial and error helped more &mdash; cheap prototypes showed what did and did not work, in the parts, the assembly and real use, long before I committed to a mold. Every process has a limit that decides which part it can make. And mold redesigns took more rounds than I planned, so the slack in the schedule is what made twenty-five good copies possible.</p>
+    <p class="chap__txt">A solid foundation helped: the conceptual sketches gave me a baseline to measure every later version against. Early trial and error helped more &mdash; preliminary prototypes showed what did and did not work in the parts, the assembly and real use, long before I committed to a mold. Working across three processes showed me why certain parts could only be made one way. And flexibility mattered: design reviews are outside perspectives that make the product better, and leaving time for failure is what made twenty-five good copies possible.</p>
   </div>
 
   <div class="reveal block-gap">
-    <p class="project__desc lead-in"><span class="mono accent">On how I work&nbsp;/&nbsp;</span>I think with my hands first. In IDEA 170 I relied on CAD before sketching or building; this time I sketched and built first, and testing told me what was actually possible. Design reviews showed me the product through someone else&rsquo;s eyes, and giving feedback taught me as much as receiving it. By the end the goal was a hanger anyone could pick up and use without instructions.</p>
+    <p class="project__desc lead-in"><span class="mono accent">On how I work&nbsp;/&nbsp;</span>I think with my hands first. In IDEA 170 I leaned on CAD before sketching or building; this time I sketched and built first, and testing told me what was actually possible. By the end the goal was a hanger anyone could pick up and use without being told how.</p>
   </div>
 </section>
 
