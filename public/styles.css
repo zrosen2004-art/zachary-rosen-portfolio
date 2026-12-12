@@ -374,6 +374,27 @@ section { position: relative; }
 .chap--lead .chap__txt { color: var(--text); }
 @media (max-width: 760px){ .chap { grid-template-columns: 1fr; gap: 8px; } }
 
+/* Three numbers that carry a project's scale, for work whose result is a
+   quantity rather than a single object. */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: clamp(28px,4vw,46px);
+         background: var(--line); border: 1px solid var(--line); }
+.stat { background: var(--bg); padding: clamp(18px,2.4vw,28px) clamp(16px,2vw,26px); display: flex; flex-direction: column; gap: 6px; }
+.stat__n { font-family: var(--font-display); font-weight: 700; font-size: clamp(34px,4.4vw,62px); line-height: 1; letter-spacing: -0.03em; }
+.stat__l { color: var(--text-2); }
+@media (max-width: 620px){ .stats { grid-template-columns: 1fr; } }
+
+/* Data tables: this work's evidence is measurements, not only photographs.
+   On a phone the table scrolls sideways inside its own box rather than
+   squeezing columns until the numbers wrap. */
+.ptable { margin-top: clamp(14px,2vw,22px); overflow-x: auto; border: 1px solid var(--line); }
+.ptable table { border-collapse: collapse; width: 100%; min-width: 520px; }
+.ptable th, .ptable td { text-align: left; padding: 13px clamp(12px,1.4vw,20px); border-bottom: 1px solid var(--line); vertical-align: top; }
+.ptable thead th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+                   color: var(--text); background: var(--surface); white-space: nowrap; }
+.ptable tbody td { color: var(--text-2); font-size: clamp(15px,1.15vw,16.5px); line-height: 1.5; }
+.ptable tbody td:first-child { color: var(--text); }
+.ptable tbody tr:last-child td { border-bottom: 0; }
+
 /* galleries */
 .gal { display: grid; gap: 8px; margin-top: 8px; }
 .gal.two { grid-template-columns: 1fr 1fr; }
