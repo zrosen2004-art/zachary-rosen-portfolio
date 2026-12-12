@@ -374,6 +374,20 @@ section { position: relative; }
 .chap--lead .chap__txt { color: var(--text); }
 @media (max-width: 760px){ .chap { grid-template-columns: 1fr; gap: 8px; } }
 
+/* Chapter divider, for a project long enough to need chapters: a big ghosted
+   number, the chapter title, and one line saying what is in it. Mirrors the
+   section slides in the deck this project came from. */
+.sdiv { display: grid; grid-template-columns: minmax(96px, 128px) 1fr; gap: clamp(20px,3vw,46px);
+        align-items: start; padding-top: clamp(52px,7vw,96px); margin-top: clamp(30px,4vw,54px);
+        border-top: 1px solid var(--line); }
+.sdiv__n { font-family: var(--font-display); font-weight: 700; font-size: clamp(44px,6vw,92px);
+           line-height: 0.8; letter-spacing: -0.04em; color: transparent;
+           -webkit-text-stroke: 1.5px var(--line-strong); }
+.sdiv__t { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px,2.9vw,40px);
+           line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 10px; }
+.sdiv__s { color: var(--text-2); font-size: clamp(15px,1.2vw,17.5px); line-height: 1.55; max-width: 62ch; margin: 0; }
+@media (max-width: 620px){ .sdiv { grid-template-columns: 1fr; gap: 10px; } .sdiv__n { font-size: 40px; } }
+
 /* Three numbers that carry a project's scale, for work whose result is a
    quantity rather than a single object. */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: clamp(28px,4vw,46px);
@@ -399,14 +413,18 @@ section { position: relative; }
 .gal { display: grid; gap: 8px; margin-top: 8px; }
 .gal.two { grid-template-columns: 1fr 1fr; }
 .gal.three { grid-template-columns: 1fr 1fr 1fr; }
+.gal.four { grid-template-columns: repeat(4, 1fr); }
 .gal.l-r { grid-template-columns: 1.6fr 1fr; }
 .gal.r-l { grid-template-columns: 1fr 1.6fr; }
 .gal .frame { aspect-ratio: 4/3; }
 .gal .tall { aspect-ratio: 3/4; }
 .gal .wide { aspect-ratio: 16/9; }
 .project .gal.compact { max-width: min(58%, 720px); margin-inline: 0; }
+/* 58% of a phone is two postage stamps: supporting images take the full
+   column there, like every other row. */
+@media (max-width: 760px){ .project .gal.compact { max-width: none; } }
 @media (max-width: 760px){
-  .gal.two, .gal.three, .gal.l-r, .gal.r-l { grid-template-columns: 1fr 1fr; }
+  .gal.two, .gal.three, .gal.four, .gal.l-r, .gal.r-l { grid-template-columns: 1fr 1fr; }
 }
 /* boards and drawings carry text: on a phone give them the full column
    rather than splitting an already dense sheet in half. Clips get the same
